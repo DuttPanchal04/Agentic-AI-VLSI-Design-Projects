@@ -1,0 +1,137 @@
+# Read FSM State Diagram (One-Hot Encoding)
+
+## State Definitions
+
+| State | Encoding (One-Hot) | Description |
+|-------|-------------------|-------------|
+| RD_IDLE | 3'b001 | Waiting for AR channel transaction |
+| RD_ADDR_ACCEPTED | 3'b010 | AR accepted, read data available, waiting for RREADY |
+| RD_ERROR | 3'b000 | Illegal state recovery (safe landing) |
+
+## State Transition Diagram
+
+```
+                    ┌─────────────────────────────────────┐
+                    │                                   │
+                    │         ┌─────────────┐             │
+                    │         │  RD_IDLE    │             │
+                    │         │  (arready=1,│             │
+                    │         │   rvalid=0) │             │
+                    │         └──────┬──────┘             │
+                    │                │                    │
+                    │            ARVALID=1               │
+                    │                │                    │
+                    │                ▼                    │
+                    │ ┌─────────────────────────────────┐ │
+                    │ │    RD_ADDR_ACCEPTED             │ │
+                    │ │  (arready=0, rvalid=1,          │ │
+                    │ │   rdata=reg_val, rresp=varies)  │ │
+                    │ └─────────────────┬───────────────┘ │
+                    │                 │                   │
+                    │            RREADY=1                │
+                    │                 │                   │
+                    │                 ▼                   │
+                    └─────────────────────────────────────┘
+                              │
+                              ▼
+                       ┌─────────────┐
+                       │  RD_IDLE    │
+                       └─────────────┘
+
+
+## Detailed Transitions
+
+RD_IDLE (3'b001):
+├── ARVALID=1  → RD_ADDR_ACCEPTED (accept read address)
+└── default    → RD_IDLE
+
+RD_ADDR_ACCEPTED (3'b010):
+├── RREADY=1   → RD_IDLE (master accepts read data)
+└── default    → RD_ADDR_ACCEPTED (wait for RREADY)
+
+RD_ERROR (3'b000):
+└── default    → RD_IDLE (recovery to safe state)
+
+
+## Output Logic per State
+
+| State | ARREADY | RVALID | RDATA | RRESP | Action |
+|-------|---------|--------|-------|-------|--------|
+| RD_IDLE | 1 | 0 | - | - | Accept AR |
+| RD_ADDR_ACCEPTED | 0 | 1 | reg_val | OKAY/DECERR | Hold data, wait RREADY |
+| RD_ERROR | 0 | 0 | 0 | SLVERR | Recovery |
+
+
+## Read Data Generation (Combinational)
+
+When AR accepted (ARVALID && ARREADY):
+```systemverilog
+unique case (araddr)
+    CTRL_REG_ADDR (0x00):   rd_data_reg <= ctrl_reg; rd_resp_reg <= RESP_OKAY;
+    STATUS_REG_ADDR (0x04): rd_data_reg <= status_reg; rd_resp_reg <= RESP_OKAY;
+    default:                rd_data_reg <= '0; rd_resp_reg <= RESP_DECERR;
+endcase
+```
+
+Read data available immediately in next cycle (combinational read path).
+
+
+## Timing Diagram Example
+
+Cycle:    1    2    3    4    5
+────────────────────────────────────
+ARVALID:  1    0    0    0    0
+ARREADY:  1    0    0    0    1
+RVALID:   0    1    1    1    0
+RREADY:   0    0    0    1    0
+RDATA:    -    VAL  VAL  VAL  -
+State:    IDLE ADDR ADDR ADDR IDLE
+
+
+## One-Hot Encoding Benefits (per fsm-design skill)
+
+1. **FPGA Timing Optimization**: Each state bit directly drives next-state logic without decoder
+2. **Synthesis Verification**: `$onehot()` assertion catches encoding corruption
+3. **ERROR State**: 3'b000 provides safe landing for any illegal state
+
+## SVA Assertions (One-Hot & Legal State)
+
+```systemverilog
+// One-hot verification
+assert ($onehot(rd_state) || (rd_state == RD_ERROR))
+
+// Legal state coverage
+assert (rd_state inside {RD_IDLE, RD_ADDR_ACCEPTED, RD_ERROR})
+
+// Handshake invariants
+assert (!(o_arready && (rd_state != RD_IDLE)))
+assert (!(o_rvalid && (rd_state != RD_ADDR_ACCEPTED)))
+```
+
+## Key Properties
+
+1. **Combinational read**: Data available 1 cycle after AR accepted (no wait states)
+2. **RVALID stability**: Once asserted, remains high until RREADY
+3. **Single outstanding read**: New AR not accepted until RREADY for previous
+4. **Unsupported addresses**: Return 0 with DECERR response
+5. **STATUS_REG**: Constant 0xDEAD_BEEF, read-only
+6. **Reset behavior**: State returns to RD_IDLE, RVALID=0 on rst_n
+7. **One-hot encoding**: 3 state bits, single bit per state for FPGA timing optimization
+8. **ERROR state**: Illegal state recovery with default transition to IDLE
+
+## Read vs Write Independence
+
+Read and Write FSMs operate completely independently:
+- Write transactions don't block read transactions
+- Read transactions don't block write transactions
+- Separate register file access (read-only for read FSM)
+- No shared state between read and write FSMs
+
+## Response Codes Used
+
+| Response | Encoding | Usage |
+|----------|----------|-------|
+| OKAY | 2'b00 | Valid register access (CTRL_REG, STATUS_REG) |
+| EXOKAY | 2'b01 | Not used (exclusive access not supported) |
+| SLVERR | 2'b10 | Write to read-only STATUS_REG, FSM error recovery |
+| DECERR | 2'b11 | Unsupported address access (read or write) |

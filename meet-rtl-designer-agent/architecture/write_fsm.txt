@@ -1,0 +1,159 @@
+# Write FSM State Diagram (One-Hot Encoding)
+
+## State Definitions
+
+| State | Encoding (One-Hot) | Description |
+|-------|-------------------|-------------|
+| WR_IDLE | 4'b0001 | Waiting for AW and/or W channel transactions |
+| WR_ADDR_ACCEPTED | 4'b0010 | AW accepted, waiting for W |
+| WR_DATA_ACCEPTED | 4'b0100 | W accepted, waiting for AW |
+| WR_RESP_PENDING | 4'b1000 | Both accepted, register updated, sending B response |
+| WR_ERROR | 4'b0000 | Illegal state recovery (safe landing) |
+
+## State Transition Diagram
+
+```
+                    ┌─────────────────────────────────────┐
+                    │                                   │
+                    │         ┌─────────────┐             │
+                    │         │  WR_IDLE    │             │
+                    │         │  (awready=1,│             │
+                    │         │   wready=1, │             │
+                    │         │   bvalid=0) │             │
+                    │         └──────┬──────┘             │
+                    │                │                    │
+                    │    ┌───────────┼───────────┐        │
+                    │    │           │           │        │
+                    │    ▼           ▼           ▼        │
+                    │ ┌─────────┐ ┌─────────┐ ┌─────────┐ │
+                    │ │         │ │         │ │         │ │
+                    │ │  AW & W │ │   AW    │ │   W     │ │
+                    │ │  arrive │ │ arrives │ │ arrives │ │
+                    │ │simultane-│ │ first   │ │ first   │ │
+                    │ │ ously   │ │         │ │         │ │
+                    │ └────┬────┘ └────┬────┘ └────┬────┘ │
+                    │      │           │           │      │
+                    │      ▼           ▼           ▼      │
+                    │ ┌─────────────────────────────────┐  │
+                    │ │         WR_RESP_PENDING         │  │
+                    │ │  (awready=0, wready=0,          │  │
+                    │ │   bvalid=1, bresp=varies,       │  │
+                    │ │   CTRL_REG updated if addr=0x00)│  │
+                    │ └─────────────────┬───────────────┘  │
+                    │                 │                    │
+                    │              BREADY                 │
+                    │                 │                    │
+                    │                 ▼                    │
+                    └─────────────────────────────────────┘
+                              │
+                              ▼
+                       ┌─────────────┐
+                       │  WR_IDLE    │
+                       └─────────────┘
+
+
+Detailed Transitions:
+
+WR_IDLE (4'b0001):
+├── AWVALID=1 && WVALID=1  → WR_RESP_PENDING  (both arrive same cycle)
+├── AWVALID=1              → WR_ADDR_ACCEPTED (AW first)
+├── WVALID=1               → WR_DATA_ACCEPTED (W first)
+└── default                → WR_IDLE
+
+WR_ADDR_ACCEPTED (4'b0010):
+├── WVALID=1               → WR_RESP_PENDING  (W arrives)
+└── default                → WR_ADDR_ACCEPTED (wait for W)
+
+WR_DATA_ACCEPTED (4'b0100):
+├── AWVALID=1              → WR_RESP_PENDING  (AW arrives)
+└── default                → WR_DATA_ACCEPTED (wait for AW)
+
+WR_RESP_PENDING (4'b1000):
+├── BREADY=1               → WR_IDLE          (master accepts response)
+└── default                → WR_RESP_PENDING  (wait for BREADY)
+
+WR_ERROR (4'b0000):
+└── default                → WR_IDLE          (recovery to safe state)
+
+
+## Output Logic per State
+
+| State | AWREADY | WREADY | BVALID | BRESP | Action |
+|-------|---------|--------|--------|-------|--------|
+| WR_IDLE | 1 | 1 | 0 | - | Accept AW and/or W |
+| WR_ADDR_ACCEPTED | 0 | 1 | 0 | - | Wait for W, hold address |
+| WR_DATA_ACCEPTED | 1 | 0 | 0 | - | Wait for AW, hold data |
+| WR_RESP_PENDING | 0 | 0 | 1 | OKAY/SLVERR/DECERR | Send response, wait BREADY |
+| WR_ERROR | 0 | 0 | 0 | SLVERR | Recovery |
+
+
+## Register Update Logic
+
+CTRL_REG update occurs when: wr_both_accepted == 1 AND wr_addr_reg == CTRL_REG_ADDR (0x00)
+
+Byte-level write using WSTRB:
+```systemverilog
+for (int i = 0; i < 4; i++) begin
+    if (wstrb[i]) begin
+        ctrl_reg[i*8 +: 8] <= wdata[i*8 +: 8];
+    end
+end
+```
+
+Writes to STATUS_REG (0x04):
+- No register modification
+- Returns SLVERR response
+
+Writes to unsupported addresses:
+- No register modification
+- Returns DECERR response
+
+
+## Timing Diagram Example
+
+Scenario: AW arrives first, then W, then BREADY
+
+Cycle:    1    2    3    4    5    6
+────────────────────────────────────────
+AWVALID:  1    0    0    0    0    0
+AWREADY:  1    0    0    0    0    1
+WVALID:   0    1    0    0    0    0
+WREADY:   0    1    0    0    0    1
+BVALID:   0    0    1    1    1    0
+BREADY:   0    0    0    0    1    0
+State:    IDLE ADDR RESP RESP RESP IDLE
+CTRL_REG: -    -    UPD  -    -    -
+
+
+## One-Hot Encoding Benefits (per fsm-design skill)
+
+1. **FPGA Timing Optimization**: Each state bit directly drives next-state logic without decoder
+2. **No LUT Decode**: `unique case (1'b1)` with state bits as selectors
+3. **Synthesis Verification**: `$onehot()` assertion catches encoding corruption
+4. **ERROR State**: 4'b0000 provides safe landing for any illegal state
+
+## SVA Assertions (One-Hot & Legal State)
+
+```systemverilog
+// One-hot verification
+assert ($onehot(wr_state) || (wr_state == WR_ERROR))
+
+// Legal state coverage
+assert (wr_state inside {WR_IDLE, WR_ADDR_ACCEPTED, WR_DATA_ACCEPTED,
+                         WR_RESP_PENDING, WR_ERROR})
+
+// Handshake invariants
+assert (!(o_awready && (wr_state == WR_ADDR_ACCEPTED || wr_state == WR_RESP_PENDING)))
+assert (!(o_wready && (wr_state == WR_DATA_ACCEPTED || wr_state == WR_RESP_PENDING)))
+assert (!(o_bvalid && (wr_state != WR_RESP_PENDING)))
+```
+
+## Key Properties
+
+1. **No combinational path from VALID to READY**: awready/wready are pure combinational functions of state only
+2. **VALID stability**: Once awvalid/wvalid asserted, they remain until accepted (protocol requirement)
+3. **Independent channels**: AW and W can arrive in any order
+4. **Single outstanding transaction**: New AW/W not accepted until BREADY received
+5. **Reset behavior**: All state and flags cleared on rst_n deassertion
+6. **One-hot encoding**: 4 state bits, single bit per state for FPGA timing optimization
+7. **ERROR state**: Illegal state recovery with default transition to IDLE

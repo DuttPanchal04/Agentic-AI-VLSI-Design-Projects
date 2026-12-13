@@ -1,0 +1,70 @@
+# Block Diagram: AXI4-Lite Slave Peripheral
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          AXI4-Lite Slave Peripheral                          │
+│                                                                              │
+│  ┌─────────────┐     ┌─────────────┐     ┌──────────────────────────────┐  │
+│  │ Write Addr  │     │ Write Data  │     │       Write Response         │  │
+│  │   Channel   │     │   Channel   │     │        Channel               │  │
+│  │ (AWADDR,    │     │ (WDATA,     │     │  (BRESP, BVALID, BREADY)     │  │
+│  │  AWVALID,   │     │  WSTRB,     │     └──────────────┬───────────────┘  │
+│  │  AWREADY)   │     │  WVALID,    │                    │                  │
+│  └──────┬──────┘     │  WREADY)    │                    │                  │
+│         │            └──────┬──────┘                    │                  │
+│         │                   │                           │                  │
+│         ▼                   ▼                           ▼                  │
+│  ┌────────────────────────────────────────────────────────────────────┐   │
+│  │                        Write FSM                                    │   │
+│  │  States: IDLE → ADDR_ACCEPTED → DATA_ACCEPTED → RESP_PENDING → IDLE│   │
+│  │                                                                     │   │
+│  │  • Tracks AW and W acceptance independently                         │   │
+│  │  • Registers write address when AW accepted                         │   │
+│  │  • Updates CTRL_REG when both AW and W accepted (with WSTRB)       │   │
+│  │  • Generates BVALID/BRESP after register update                     │   │
+│  │  • Waits for BREADY before returning to IDLE                        │   │
+│  └────────────────────────────────┬────────────────────────────────────┘   │
+│                                   │                                        │
+│                                   ▼                                        │
+│  ┌────────────────────────────────────────────────────────────────────┐   │
+│  │                       Register File                                 │   │
+│  │  ┌──────────────────────────┐  ┌────────────────────────────────┐  │   │
+│  │  │       CTRL_REG           │  │        STATUS_REG              │  │   │
+│  │  │   Address: 0x00          │  │   Address: 0x04                │  │   │
+│  │  │   Access: Read/Write     │  │   Access: Read-only            │  │   │
+│  │  │   Reset: 0x00000000      │  │   Value: 0xDEADBEEF (const)    │  │   │
+│  │  │   Byte-write via WSTRB   │  │   Ignores writes               │  │   │
+│  │  └──────────────────────────┘  └────────────────────────────────┘  │   │
+│  └────────────────────────────────┬────────────────────────────────────┘   │
+│                                   ▲                                        │
+│                                   │                                        │
+│  ┌────────────────────────────────┴────────────────────────────────────┐   │
+│  │                        Read FSM                                      │   │
+│  │  States: IDLE → ADDR_ACCEPTED → (wait RREADY) → IDLE                │   │
+│  │                                                                     │   │
+│  │  • Accepts ARADDR with ARVALID/ARREADY handshake                    │   │
+│  │  • Combinational read: data available next cycle                    │   │
+│  │  • Returns CTRL_REG for 0x00, STATUS_REG for 0x04, 0 for others    │   │
+│  │  • Generates RVALID/RDATA/RRESP, waits for RREADY                   │   │
+│  └────────────────────────────────┬────────────────────────────────────┘   │
+│                                   │                                        │
+│         ┌─────────────────────────┼─────────────────────────┐             │
+│         ▼                         ▼                         ▼             │
+│  ┌─────────────┐          ┌─────────────┐          ┌─────────────────┐  │
+│  │ Read Addr   │          │             │          │ Read Data       │  │
+│  │ Channel     │          │             │          │ Channel         │  │
+│  │ (ARADDR,    │          │             │          │ (RDATA, RRESP,  │  │
+│  │  ARVALID,   │          │             │          │  RVALID, RREADY)│  │
+│  │  ARREADY)   │          │             │          └─────────────────┘  │
+│  └─────────────┘          └─────────────┘                               │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Key Design Points:
+├── Independent Write Channels: AW and W can arrive in any order
+├── Byte-Level Writes: WSTRB[3:0] controls which bytes of CTRL_REG update
+├── Read-Only STATUS_REG: Writes to 0x04 are ignored (return OKAY)
+├── Unsupported Addresses: Reads return 0, writes ignored (both return OKAY)
+├── Single Outstanding Transaction: One write and one read at a time
+├── Asynchronous Active-Low Reset: rst_n resets all state and CTRL_REG
+└── Three-Process FSM Style: Sequential, Next-State, Output logic separated
