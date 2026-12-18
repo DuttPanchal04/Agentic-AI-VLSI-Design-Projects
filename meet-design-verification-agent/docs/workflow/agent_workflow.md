@@ -1,3 +1,5 @@
+> 📌 **Project status:** The RTL-agent and DV-agent source/documentation phases have been completed as deliverables. The DV simulation/integration phase is still pending: Vivado/xsim and Verilator setup attempts encountered configuration/compatibility issues. No regression pass, measured coverage, formal proof, or final verification sign-off is claimed. The remaining simulator integration work is planned for a future project iteration.
+
 # AI Agent Collaboration Workflow
 
 ## Overview
