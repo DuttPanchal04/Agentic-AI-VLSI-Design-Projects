@@ -1,3 +1,5 @@
+> ⚠️ **Status clarification:** This file records the generated verification strategy and intended behavior of the UVM environment. The testbench has not completed an end-to-end simulator run. Test classes are not passing results; assertion declarations are not executed assertion results; coverage definitions are not measured coverage; formal-ready properties are not formal proofs.
+
 # Verification Agent Output: 2-Client Round-Robin Arbiter
 
 ## Verification Approach
