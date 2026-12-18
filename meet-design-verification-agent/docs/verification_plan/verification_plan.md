@@ -1,3 +1,5 @@
+> ⚠️ **Execution status:** This is the verification plan and intended testbench strategy. The UVM source, assertion declarations, and coverage model have been generated, but the end-to-end simulator flow has not completed. Test counts in this document describe planned/generated test classes, not passing test results. Coverage percentages are targets, not measured results. Formal properties are candidates, not completed proofs.
+
 # Verification Plan: 2-Client Round-Robin Request Arbiter
 
 ## 1. Overview
