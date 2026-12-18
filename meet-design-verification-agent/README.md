@@ -1,256 +1,263 @@
-# Agentic AI VLSI Design Project: 2-Client Round-Robin Arbiter with Backpressure
+# 🧪 Meet the Design Verification AI Agent
 
-> **Complete RTL Design & UVM Verification** using **VLSI Agent Kit** (v1.0) with **Claude Code** AI agents
+### 2-Client Round-Robin Request Arbiter with Backpressure | SystemVerilog + UVM 1.2
 
----
+This project explores how a specialized AI verification agent can independently analyze an RTL design, translate requirements into a verification strategy, and generate a structured verification environment.
 
-## 📋 Project Overview
+It is the second practical project in this repository. The RTL design and verification work are handled as two separate agent phases: the RTL agent creates the arbiter, and the DV agent receives the specification and RTL as inputs.
 
-This project demonstrates a **full VLSI front-end flow** — from specification to verified RTL — implemented by **two specialized AI agents** (RTL Designer + Verification Engineer) using the **VLSI Agent Kit** skills and **Claude Code**.
-
-| Aspect | Details |
-|--------|---------|
-| **Design** | 2-Client Round-Robin Request Arbiter with Backpressure Support |
-| **Language** | SystemVerilog (IEEE 1800-2017) |
-| **Verification** | UVM 1.2 + SVA + Functional Coverage |
-| **Target Simulator** | Vivado 2024.2 xsim |
-| **AI Agents** | `rtl-designer` + `verification-engineer` (from VLSI Agent Kit) |
-| **Skills Used** | `clean-rtl`, `systemverilog-coding`, `fsm-design`, `uvm-coding`, `formal-verification`, `waveform-debugging` |
+> **Important status note:** The UVM source, verification plan, assertions, coverage model, and debugging documentation have been generated. End-to-end simulation has not yet completed because the Vivado/xsim and Verilator integration attempts encountered configuration and compatibility issues. No simulation pass, measured coverage, formal proof, or arbiter bug discovery is claimed in this project at this stage.
 
 ---
 
-## 🏗️ Repository Structure
+## 🎯 1. Project Objective
 
+Demonstrate a practical agent-assisted design verification workflow using a compact but meaningful hardware block.
+
+The design is a 2-client round-robin arbiter. Two requesters compete for access to a shared resource. The arbiter selects a requester, presents a grant, and waits for downstream acceptance. Backpressure and changing requests introduce corner cases that require careful verification.
+
+The focus is not just generating testbench code. It is showing how a verification agent can:
+
+- Understand a behavioral specification and RTL implementation.
+- Identify requirements, corner cases, and verification risks.
+- Build a verification plan with requirement traceability.
+- Develop a UVM environment and test scenarios.
+- Express protocol expectations using assertions.
+- Define functional coverage models.
+- Prepare formal properties and waveform-debug strategies.
+- Produce structured reasoning and reviewable artifacts.
+
+## 🧩 2. Design Under Verification
+
+**2-client Round-Robin Request Arbiter with Backpressure Support**
+
+| Signal | Direction | Description |
+|---|---|---|
+| `clk` | Input | Clock |
+| `rst_n` | Input | Active-low reset |
+| `req[1:0]` | Input | Request from client 0 and client 1 |
+| `grant[1:0]` | Output | One-hot grant selection |
+| `grant_valid` | Output | Indicates that a grant is being offered |
+| `grant_ready` | Input | Indicates downstream acceptance |
+
+The arbiter is expected to provide deterministic arbitration, rotate priority according to accepted transactions, hold a valid grant during backpressure, and respond predictably to reset and request changes.
+
+Read the [complete design specification](docs/problem_statement/design_specification.md) before examining the implementation.
+
+## 🤖 3. Two-Agent Project Flow
+
+```text
+                    Behavioral Specification
+                              |
+                 +------------+------------+
+                 |                         |
+                 v                         |
+          RTL Design Agent                 |
+                 |                         |
+                 v                         |
+           Arbiter RTL                     |
+                 |                         |
+           Human Review                    |
+                 |                         |
+                 +------------+------------+
+                              |
+                              v
+                   Design Verification Agent
+                              |
+          +-------------------+-------------------+
+          |                   |                   |
+          v                   v                   v
+    Verification Plan    UVM Testbench       Assertions &
+    & Traceability        & Scoreboard        Coverage Model
+          |                   |                   |
+          +-------------------+-------------------+
+                              |
+                              v
+                  Tool Execution / Regression
+                     (pending completion)
 ```
-meet_design_verification_agent/
-├── README.md                          ← THIS FILE
+
+The DV agent is not asked to trust the RTL agent's output. It receives the specification and RTL and develops an independent verification approach. Human review remains part of the workflow.
+
+## 📁 4. Repository Structure
+
+```text
+meet-design-verification-agent/
+├── README.md
 ├── design/
-│   ├── rtl/rr_arbiter.sv              ← Final synthesizable RTL
-│   └── original/rr_arbiter.sv         ← Original RTL (identical, for reference)
-├── verification/
-│   └── uvm/                           ← Complete UVM testbench
-│       ├── rr_arbiter_pkg.sv          ← Package (includes all components)
-│       ├── rr_arbiter_if.sv           ← Interface with 26 SVA assertions + 16 cover properties
-│       ├── rr_arbiter_seq_item.sv     ← Transaction class with weighted constraints
-│       ├── rr_arbiter_sequencer.sv    ← UVM sequencer
-│       ├── rr_arbiter_driver.sv       ← Driver with backpressure & reset support
-│       ├── rr_arbiter_monitor.sv      ← Monitor with dual analysis ports
-│       ├── rr_arbiter_agent.sv        ← Agent (driver+monitor+sequencer)
-│       ├── rr_arbiter_scoreboard.sv   ← Scoreboard with reference model
-│       ├── rr_arbiter_coverage.sv     ← 11 covergroups for functional coverage
-│       ├── rr_arbiter_env.sv          ← Environment (agent+scoreboard+coverage)
-│       ├── rr_arbiter_base_test.sv    ← Base test with common reset/sequence
-│       ├── rr_arbiter_directed_test.sv← 15 directed test classes
-│       ├── rr_arbiter_random_test.sv  ← 5 randomized test classes
-│       └── rr_arbiter_top.sv          ← Top-level testbench (xsim compatible)
+│   ├── README.md
+│   ├── original/rr_arbiter.sv
+│   └── rtl/rr_arbiter.sv
 ├── docs/
-│   ├── architecture/architecture_notes.md      ← Block diagram, FSM, design decisions
-│   ├── problem_statement/design_specification.md ← Complete interface & behavioral spec
-│   ├── verification_plan/verification_plan.md  ← 15 directed + 5 random tests, SVA, coverage
-│   └── workflow/agent_workflow.md              ← How the AI agents collaborated
+│   ├── README.md
+│   ├── problem_statement/design_specification.md
+│   ├── architecture/architecture_notes.md
+│   ├── verification_plan/verification_plan.md
+│   └── workflow/agent_workflow.md
+├── prompting/
+│   ├── README.md
+│   └── Prompt.txt
 ├── agent_outputs/
-│   ├── rtl_agent/design_reasoning.md           ← RTL agent's design decisions
-│   └── dv_agent/verification_reasoning.md      ← DV agent's verification strategy
-├── scripts/
-│   └── run_simulation.tcl               ← Vivado xsim automation (test + seed + coverage)
-└── results/                               ← Simulation outputs (logs, waveforms, coverage)
-    ├── simulation/
-    ├── waveforms/
-    ├── logs/
-    └── coverage/
+│   ├── README.md
+│   ├── rtl_agent/design_reasoning.md
+│   └── dv_agent/verification_reasoning.md
+├── verification/
+│   ├── README.md
+│   ├── uvm/
+│   │   ├── rr_arbiter_pkg.sv
+│   │   ├── rr_arbiter_if.sv
+│   │   ├── rr_arbiter_seq_item.sv
+│   │   ├── rr_arbiter_sequencer.sv
+│   │   ├── rr_arbiter_driver.sv
+│   │   ├── rr_arbiter_monitor.sv
+│   │   ├── rr_arbiter_agent.sv
+│   │   ├── rr_arbiter_scoreboard.sv
+│   │   ├── rr_arbiter_coverage.sv
+│   │   ├── rr_arbiter_env.sv
+│   │   ├── rr_arbiter_base_test.sv
+│   │   ├── rr_arbiter_directed_test.sv
+│   │   ├── rr_arbiter_random_test.sv
+│   │   └── rr_arbiter_top.sv
+│   ├── verification_plan/verification_plan.md
+│   └── scripts/run_simulation.tcl
+├── scripts/run_simulation.tcl
+├── waveform_debugging_example/
+│   ├── README.md
+│   ├── test_alu_8bit.vcd
+│   └── vcd_analysis_summary.txt
+└── results/
+    └── verification_status.md
 ```
 
----
+## 🧠 5. What the DV Agent Produced
 
-## ⚡ Quick Start
+### 5.1 Verification planning
 
-### Prerequisites
-- **Vivado 2024.2** (or later) with xsim
-- **Linux/WSL2** environment (tested on Ubuntu 22.04)
+The plan maps design requirements to test scenarios, assertions, and coverage goals. It covers:
 
-### Run a Single Test
-```bash
-cd meet_design_verification_agent
-vivado -mode batch -source scripts/run_simulation.tcl -tclargs -test rr_arbiter_single_client_0_test -seed 1
-```
+- Single-client and simultaneous requests.
+- Round-robin priority behavior.
+- Grant acceptance and backpressure.
+- Grant stability while stalled.
+- Request assertion and withdrawal during a stall.
+- Reset during idle, active grant, and stall conditions.
+- Repeated arbitration and extended idle behavior.
+- Randomized request and readiness patterns.
 
-### Run All Directed Tests (Smoke Regression)
-```bash
-# From the project root
-for test in \
-  rr_arbiter_single_client_0_test \
-  rr_arbiter_single_client_1_test \
-  rr_arbiter_simultaneous_req_test \
-  rr_arbiter_backpressure_test \
-  rr_arbiter_reset_idle_test \
-  rr_arbiter_reset_grant_test \
-  rr_arbiter_reset_stall_test \
-  rr_arbiter_withdrawal_during_stall_test \
-  rr_arbiter_assert_ungranted_during_stall_test \
-  rr_arbiter_simul_assert_withdraw_test \
-  rr_arbiter_repeated_cycles_test \
-  rr_arbiter_long_backpressure_test \
-  rr_arbiter_rapid_changes_test \
-  rr_arbiter_grant_ready_toggle_test \
-  rr_arbiter_idle_test; do
-  vivado -mode batch -source scripts/run_simulation.tcl -tclargs -test $test -seed 1
-done
-```
+See [Verification Plan](verification/verification_plan/verification_plan.md).
 
-### Run Randomized Tests
-```bash
-# Random test (50-1000 transactions)
-vivado -mode batch -source scripts/run_simulation.tcl -tclargs -test rr_arbiter_random_test -seed 42
+### 5.2 UVM environment source
 
-# Stress test (heavy backpressure)
-vivado -mode batch -source scripts/run_simulation.tcl -tclargs -test rr_arbiter_stress_test -seed 123
+The generated source is organized into recognizable UVM components:
 
-# Fairness test (70% simultaneous requests)
-vivado -mode batch -source scripts/run_simulation.tcl -tclargs -test rr_arbiter_fairness_test -seed 456
+| Component | Responsibility |
+|---|---|
+| Interface | DUT/testbench connectivity, clocking blocks, assertions |
+| Sequence item | Transaction fields and stimulus constraints |
+| Sequencer | Supplies transactions to the driver |
+| Driver | Drives requests and downstream readiness |
+| Monitor | Observes interface activity and publishes transactions |
+| Agent | Groups sequencer, driver, and monitor |
+| Scoreboard | Compares observed behavior against expected behavior |
+| Coverage collector | Samples functional coverage |
+| Environment | Integrates verification components |
+| Tests | Defines directed and randomized test scenarios |
+| Top | Connects DUT, interface, and UVM test |
 
-# Long run for coverage closure (1000-5000 transactions)
-vivado -mode batch -source scripts/run_simulation.tcl -tclargs -test rr_arbiter_long_run_test -seed 789
-```
+Browse the [UVM source directory](verification/uvm/).
 
-### View Results
-```bash
-# Logs
-cat results/logs/simulate_<test>_<seed>.log
+### 5.3 Assertions and property planning
 
-# Waveforms (Vivado GUI)
-vivado -mode gui -source scripts/run_simulation.tcl -tclargs -test rr_arbiter_random_test -seed 1 -gui
+The interface source includes SystemVerilog assertion code for checks such as:
 
-# Coverage reports
-# HTML reports in results/coverage/coverage_report_<test>_<seed>.html
-```
+- One-hot grant behavior.
+- Valid grant consistency.
+- Grant stability under backpressure.
+- Reset behavior.
+- Arbitration and fairness-related behavior.
+- Unknown-value checks.
+- Reachability cover properties.
 
----
+The verification plan also documents formal-property candidates. These are **written verification artifacts**, not evidence that a formal engine has proven the properties.
 
-## 📖 Documentation Guide
+### 5.4 Functional coverage model
 
-| Document | Purpose | Start Here? |
-|----------|---------|-------------|
-| [Design Specification](docs/problem_statement/design_specification.md) | What the DUT must do | ✅ Yes |
-| [Architecture Notes](docs/architecture/architecture_notes.md) | Block diagram, FSM, design rationale | ✅ Yes |
-| [Verification Plan](docs/verification_plan/verification_plan.md) | All tests, SVA, coverage targets | ✅ Yes |
-| [Agent Workflow](docs/workflow/agent_workflow.md) | How AI agents collaborated | 🤖 AI Flow |
-| [RTL Agent Output](agent_outputs/rtl_agent/design_reasoning.md) | Design decisions, coding style | 🔍 Deep Dive |
-| [DV Agent Output](agent_outputs/dv_agent/verification_reasoning.md) | Verification strategy, risk analysis | 🔍 Deep Dive |
+The coverage source defines covergroups and coverpoints for request patterns, grant behavior, state transitions, arbitration behavior, stalls, and reset scenarios.
 
----
+Coverage goals in the plan are targets only. Actual percentages require a successful simulation and coverage collection run.
 
-## 🎯 Design Highlights
+### 5.5 Waveform-debugging methodology
 
-### Round-Robin Arbiter with Backpressure
-- **2 clients** with fair arbitration via single-bit `rr_ptr`
-- **Grant/valid/ready** handshake for backpressure
-- **Grant holding** during stall (`grant_ready=0`)
-- **Request registration** during stall for next arbitration
-- **1-cycle latency** from request to grant (registered outputs)
+The project documents a systematic debug approach: reproduce a failure, isolate relevant signals, identify the first divergence, form a hypothesis, trace the signal path, and compare expected versus observed behavior.
 
-### Key Features
-| Feature | Implementation |
-|---------|----------------|
-| **FSM** | 3-state (IDLE, GRANT_0, GRANT_1), one-hot encoded |
-| **Reset** | Active-low async, clears all state including `rr_ptr` |
-| **Fairness** | `rr_ptr` advances **only** on `grant_valid && grant_ready` |
-| **Backpressure** | Hold grant indefinitely until `grant_ready=1` |
-| **Corner cases** | Withdrawal during stall, simultaneous assert/withdraw, reset in all states |
+The included VCD example is an **8-bit ALU waveform-analysis example**, not an arbiter simulation waveform. It is retained as a separate demonstration artifact and must not be interpreted as evidence that the arbiter testbench ran.
 
----
+## 🛠️ 6. Tools and Environment
 
-## ✅ Verification Highlights
+| Tool | Intended use | Current status |
+|---|---|---|
+| Claude Code | Agent runtime and code/document generation | Used |
+| VLSI-agkit | VLSI agent definitions and supporting workflows | Used |
+| SystemVerilog | RTL and verification source | Generated |
+| UVM 1.2 | Testbench architecture and coding | Source generated; execution pending |
+| Vivado 2024.2 / xsim | Intended simulation environment | Integration/configuration issue unresolved |
+| Verilator | Alternative simulator investigated | UVM compatibility/configuration issue unresolved |
+| Waveform viewer | Inspect simulator-generated traces | No arbiter trace available yet |
 
-### Test Suite (20 Test Classes)
-| Category | Count | Description |
-|----------|-------|-------------|
-| **Directed** | 15 | Each targets a specific requirement/corner case |
-| **Randomized** | 5 | Different sequences: general, stress, fairness, reset-heavy, long-run |
+## ⚠️ 7. Verification Status — Read Before Interpreting the Artifacts
 
-### Assertions (SVA)
-- **10 Safety Properties** (one-hot, stability, fairness, reset, X-checks)
-- **1 Liveness Property** (eventual grant with bounded latency)
-- **16 Cover Properties** (reachability of all scenarios)
+| Activity | Status | What this means |
+|---|---|---|
+| Design specification | Complete | Behavioral requirements documented |
+| Arbiter RTL | Available | RTL source is present |
+| Verification planning | Complete | Scenarios and traceability are documented |
+| UVM coding | Complete as source deliverable | Components and test classes are present; execution not established |
+| Assertions | Complete as source deliverable | Properties are written; runtime results pending |
+| Functional coverage model | Complete as source deliverable | Coverage model is written; measured coverage pending |
+| Formal property planning | Complete | Candidate properties and assumptions are documented; proof pending |
+| Waveform-debug methodology | Complete | Debug process documented; arbiter waveform evidence pending |
+| Simulation execution | **Pending** | Tool integration/configuration has not produced a completed run |
+| Testcase results | **Pending** | No passing/failing regression result is claimed |
+| Functional/code coverage results | **Pending** | No percentages are reported |
+| Final verification sign-off | **Pending** | Cannot be issued without execution evidence |
 
-### Functional Coverage (11 Covergroups)
-| Covergroup | Target |
-|------------|--------|
-| `cg_req_patterns`, `cg_grant_patterns` | 100% |
-| `cg_state_transitions` (state × next_state) | 100% valid |
-| `cg_rr_fairness_cross` (rr_ptr × simul_req × grant) | 100% |
-| `cg_stall_duration`, `cg_stall_req_cross` | 100% |
-| All others | > 90% |
+### Why simulation is pending
 
-### Code Coverage Targets
-- **Line/Branch/Toggle/FSM**: 100%
-- **Assertion Coverage**: 100% (all cover properties hit)
+Attempts were made to connect the agent workflow with Vivado/xsim and Verilator. Configuration and compatibility issues prevented completion of the simulation flow. The issue is being treated as a separate tool-integration task rather than hiding it or presenting generated code as executed verification.
 
----
+The next iteration will focus on establishing a minimal reproducible simulator setup, compiling the DUT independently, then bringing up a small testbench before attempting the complete UVM environment.
 
-## 🤖 AI Agent Collaboration
+See [Verification Status and Next Steps](results/verification_status.md).
 
-This project was built by **two specialized agents** from the **VLSI Agent Kit**:
+## 🚀 8. How to Explore the Project
 
-### 1. RTL Designer Agent (`rtl-designer`)
-- **Skills**: `clean-rtl`, `systemverilog-coding`, `fsm-design`
-- **Input**: Design specification (problem statement)
-- **Output**: Synthesizable RTL + architecture documentation + design reasoning
-- **Key Decisions**: Three-process FSM, one-hot encoding, registered outputs, inline SVA
+1. Read the [design specification](docs/problem_statement/design_specification.md).
+2. Review the [RTL architecture notes](docs/architecture/architecture_notes.md).
+3. Inspect the [arbiter RTL](design/rtl/rr_arbiter.sv).
+4. Read the [agent workflow](docs/workflow/agent_workflow.md).
+5. Review the [DV agent reasoning](agent_outputs/dv_agent/verification_reasoning.md).
+6. Read the [verification plan](verification/verification_plan/verification_plan.md).
+7. Browse the [UVM source files](verification/uvm/).
+8. Check the [current execution status](results/verification_status.md).
 
-### 2. Verification Engineer Agent (`verification-engineer`)
-- **Skills**: `uvm-coding`, `formal-verification`, `waveform-debugging`
-- **Input**: RTL + design specification + architecture notes
-- **Output**: Complete UVM testbench + verification plan + verification reasoning
-- **Key Decisions**: Dual-FIFO scoreboard, 11 covergroups, 26 SVA assertions, 20 test classes
+The Tcl scripts are retained as work-in-progress automation artifacts. They should not be treated as validated run instructions until the simulator setup and command-line flow have been confirmed.
 
-### Workflow
-```
-Spec → [RTL Agent] → RTL + Arch Notes → [DV Agent] → UVM TB + Verification Plan
-     ↘                                                             ↙
-      [Human Review] ← Simulation → Coverage → Bug Fix → Sign-off
-```
+## 📚 9. Key Documents
 
-See [Agent Workflow Documentation](docs/workflow/agent_workflow.md) for step-by-step details.
+| Document | Why read it |
+|---|---|
+| [Design Specification](docs/problem_statement/design_specification.md) | Defines externally observable behavior |
+| [Architecture Notes](docs/architecture/architecture_notes.md) | Explains the RTL structure |
+| [Verification Plan](verification/verification_plan/verification_plan.md) | Maps requirements to verification scenarios |
+| [Agent Workflow](docs/workflow/agent_workflow.md) | Explains the two-agent process |
+| [DV Reasoning](agent_outputs/dv_agent/verification_reasoning.md) | Captures verification decisions and risk analysis |
+| [UVM README](verification/README.md) | Explains the testbench source tree |
+| [Verification Status](results/verification_status.md) | Separates completed artifacts from pending execution |
+
+## 🙏 Acknowledgement
+
+This project uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit), created by [Kishore Damam](https://github.com/KishoreDamam). Credit for the agent kit and its underlying work belongs to its original author.
 
 ---
 
-## 📊 Results Summary
-
-| Metric | Target | Status |
-|--------|--------|--------|
-| Directed Tests Passing | 15/15 | ✅ Ready |
-| Random Seeds Passing | 10 seeds | ✅ Ready |
-| SVA Assertions Clean | 0 failures | ✅ Ready |
-| Functional Coverage | > 90% | 🎯 Target |
-| Code Coverage | 100% | 🎯 Target |
-| Formal Properties | 6 proven | 📋 Planned |
-
-> **Note**: Simulation execution requires Vivado xsim. The testbench is complete and ready for regression.
-
----
-
-## 🛠️ Development Tools
-
-- **VLSI Agent Kit**: `npm i @kishore-damam/vlsi-agkit` → `vlsi-agkit init`
-- **Claude Code**: AI-assisted development with specialized agents
-- **Skills Used**: `clean-rtl`, `systemverilog-coding`, `fsm-design`, `uvm-coding`, `formal-verification`, `waveform-debugging`
-
----
-
-## 📝 License & Attribution
-
-- **RTL/Verification Code**: MIT License (or your project license)
-- **VLSI Agent Kit**: [@kishore-damam/vlsi-agkit](https://www.npmjs.com/package/@kishore-damam/vlsi-agkit)
-- **AI Assistance**: Built with [Claude Code](https://claude.com/claude-code) using VLSI Agent Kit agents
-
----
-
-## 🔗 Related Resources
-
-- [VLSI Agent Kit GitHub](https://github.com/kishore-damam/vlsi-agkit)
-- [VLSI Agent Kit NPM](https://www.npmjs.com/package/@kishore-damam/vlsi-agkit)
-- [Claude Code Documentation](https://docs.anthropic.com/claude-code)
-
----
-
-*Generated as part of the Agentic AI VLSI Design Projects series. This project demonstrates practical AI-agent-driven RTL design and verification workflows.*
+**Project principle:** generated code is not the same as executed verification. Every pass, failure, coverage percentage, and sign-off claim must be backed by actual tool evidence.
