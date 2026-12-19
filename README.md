@@ -84,3 +84,32 @@ This portfolio uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit), cr
 Further projects will explore simulator integration, more practical agent-to-EDA workflows, and additional VLSI agent roles. The current UVM simulation issue is explicitly left as an open engineering task rather than represented as solved.
 
 ⭐ Feedback and suggestions are welcome.
+
+## 🧠 How the Agents Work
+
+**RTL Designer Agent** focuses on producing a hardware implementation from requirements. It interprets the specification, plans the datapath/control and FSMs, generates RTL, then reviews the source and records tool-check evidence. The engineer remains responsible for reviewing protocol correctness and deciding whether the design is ready.
+
+**Design Verification Agent** focuses on checking behavior rather than implementing the DUT. Depending on the task, it creates a self-checking HDL testbench, builds a UVM verification environment, or analyzes an existing waveform. It uses specifications and expected behavior to create checks, invokes available tools when possible, and reports evidence and limitations.
+
+### Typical agent-assisted engineering loop
+
+```mermaid
+flowchart TD
+    A[Engineer defines task and constraints] --> B[Agent reads specification and project files]
+    B --> C[Plan architecture or verification strategy]
+    C --> D[Generate / update source and documentation]
+    D --> E[Review and run available EDA checks]
+    E --> F{Tool feedback or issues?}
+    F -->|Yes| G[Analyze logs and refine]
+    G --> D
+    F -->|No / checks complete| H[Summarize artifacts, evidence and limitations]
+    H --> I[Human engineering review]
+```
+
+### Waveform debugging snapshot
+
+The separate waveform-debugging exercise uses an existing ALU VCD as input; it is not the UVM arbiter waveform.
+
+![GTKWave view of the supplied ALU waveform](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging/Screenshots/open_gtkwave.png)
+
+[Open the waveform-debugging project and report](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging/README.md)
