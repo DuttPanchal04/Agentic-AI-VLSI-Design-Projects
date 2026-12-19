@@ -55,31 +55,6 @@ The project includes UVM source files, test classes, interface/top, verification
 - [prompting/Prompt.txt](prompting/Prompt.txt) — agent task prompt
 - [screenshots/](screenshots/) — workflow and source-generation snapshots
 
-## ⚠️ Simulator Status
-
-The UVM environment has been written and adapted in attempts to use Vivado/xsim and Verilator, but neither simulator flow has been demonstrated as a successful end-to-end run in this project.
-
-Consequently:
-- Test classes and test scenarios are source artifacts, not proven passing results.
-- Coverage is a model/plan until collected by a successful simulator run.
-- Assertions are authored/planned checks, not evidence of executed assertion results.
-- Formal-property planning is not a formal proof.
-- The separate ALU VCD in the waveform-debugging project is not an arbiter waveform.
-
-This limitation is being worked on and will be covered in future simulator-integration work. Do not represent the current project as fully simulated or verified.
-
-## 🔍 Reviewing the Work
-
-Start with the specification and verification plan, then follow the UVM component connections and tests. Check that the scoreboard expectations match the stated arbiter behavior, test stimulus drives legal scenarios, and assertions/coverage map back to requirements. Source presence does not guarantee compile compatibility or correctness; simulator validation remains a separate milestone.
-
-## 🛠️ Reproduction
-
-The included Vivado Tcl and experimental Verilator scripts are retained as work-in-progress routes. Inspect the scripts and tool/library versions before running. A successful setup must be recorded with real compile/run output and test summaries; no guaranteed one-command pass is currently documented.
-
-## 🙏 Credits
-
-Created as an independent experiment using [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam](https://github.com/KishoreDamam) and [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
-
 ## 🏗️ UVM Verification Architecture and Agent Mindflow
 
 ### UVM testbench architecture
@@ -121,3 +96,28 @@ flowchart TD
 ```
 
 This diagram describes the planned UVM verification architecture and agent workflow. The current project status remains **source and planning artifacts complete; Vivado/xsim and Verilator end-to-end simulation unresolved**.
+
+## ⚠️ Simulator Status
+
+The UVM environment has been written and adapted in attempts to use Vivado/xsim and Verilator, but neither simulator flow has been demonstrated as a successful end-to-end run in this project.
+
+Consequently:
+- Test classes and test scenarios are source artifacts, not proven passing results.
+- Coverage is a model/plan until collected by a successful simulator run.
+- Assertions are authored/planned checks, not evidence of executed assertion results.
+- Formal-property planning is not a formal proof.
+- The separate ALU VCD in the waveform-debugging project is not an arbiter waveform.
+
+This limitation is being worked on and will be covered in future simulator-integration work. Do not represent the current project as fully simulated or verified.
+
+## 🔍 Reviewing the Work
+
+Start with the specification and verification plan, then follow the UVM component connections and tests. Check that the scoreboard expectations match the stated arbiter behavior, test stimulus drives legal scenarios, and assertions/coverage map back to requirements. Source presence does not guarantee compile compatibility or correctness; simulator validation remains a separate milestone.
+
+## 🛠️ Reproduction
+
+The included Vivado Tcl and experimental Verilator scripts are retained as work-in-progress routes. Inspect the scripts and tool/library versions before running. A successful setup must be recorded with real compile/run output and test summaries; no guaranteed one-command pass is currently documented.
+
+## 🙏 Credits
+
+Created as an independent experiment using [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam](https://github.com/KishoreDamam) and [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
