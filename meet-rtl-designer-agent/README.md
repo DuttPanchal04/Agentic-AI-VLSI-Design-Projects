@@ -43,33 +43,6 @@ The workflow uses VLSI-agkit skills such as SystemVerilog coding, FSM design, AX
 | [results/execution_summary.md](results/execution_summary.md) | Agent workflow and outcome record |
 | [screenshots/](screenshots/) | Visual evidence from the workflow |
 
-## 🔍 What to Review
-
-- How the agent translates the register map and bus requirements into logic.
-- Whether read and write channels handle independent handshakes correctly.
-- FSM sequencing, reset values, response behavior and register permissions.
-- Whether architecture notes align with the RTL.
-- Review findings and any assumptions or limitations.
-
-## 🛠️ Reproduction
-
-Clone the repository and inspect the project files:
-
-```bash
-git clone https://github.com/DuttPanchal04/Agentic-AI-VLSI-Design-Projects.git
-cd Agentic-AI-VLSI-Design-Projects/meet-rtl-designer-agent
-```
-
-This README documents the agent workflow and artifacts. For simulation or synthesis, use the tool-specific setup and commands recorded in the project's execution summary; do not infer a passing simulation or synthesis result from the presence of RTL or screenshots.
-
-## 📌 Status and Scope
-
-The RTL project artifacts and documentation are complete for this portfolio exercise. The RTL is preserved as requested; this README is explanatory and does not modify the design source. Any claims about tool execution should be supported by the saved logs/report and independently reproducible.
-
-## 🙏 Credits
-
-The workflow uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam](https://github.com/KishoreDamam), alongside [Claude Code](https://docs.anthropic.com/en/docs/claude-code). This is an independent project using those resources.
-
 ## 🏗️ Architecture and Agent Mindflow
 
 ### Peripheral architecture (conceptual)
@@ -109,3 +82,30 @@ flowchart TD
 ```
 
 The agent is an implementation assistant—not a substitute for protocol expertise or independent verification. RTL presence, lint/compile results and passing simulation are distinct claims; consult the saved reports for the evidence actually available.
+
+## 🔍 What to Review
+
+- How the agent translates the register map and bus requirements into logic.
+- Whether read and write channels handle independent handshakes correctly.
+- FSM sequencing, reset values, response behavior and register permissions.
+- Whether architecture notes align with the RTL.
+- Review findings and any assumptions or limitations.
+
+## 🛠️ Reproduction
+
+Clone the repository and inspect the project files:
+
+```bash
+git clone https://github.com/DuttPanchal04/Agentic-AI-VLSI-Design-Projects.git
+cd Agentic-AI-VLSI-Design-Projects/meet-rtl-designer-agent
+```
+
+This README documents the agent workflow and artifacts. For simulation or synthesis, use the tool-specific setup and commands recorded in the project's execution summary; do not infer a passing simulation or synthesis result from the presence of RTL or screenshots.
+
+## 📌 Status and Scope
+
+The RTL project artifacts and documentation are complete for this portfolio exercise. The RTL is preserved as requested; this README is explanatory and does not modify the design source. Any claims about tool execution should be supported by the saved logs/report and independently reproducible.
+
+## 🙏 Credits
+
+The workflow uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam](https://github.com/KishoreDamam), alongside [Claude Code](https://docs.anthropic.com/en/docs/claude-code). This is an independent project using those resources.
