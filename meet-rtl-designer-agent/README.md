@@ -69,3 +69,43 @@ The RTL project artifacts and documentation are complete for this portfolio exer
 ## 🙏 Credits
 
 The workflow uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam](https://github.com/KishoreDamam), alongside [Claude Code](https://docs.anthropic.com/en/docs/claude-code). This is an independent project using those resources.
+
+## 🏗️ Architecture and Agent Mindflow
+
+### Peripheral architecture (conceptual)
+
+```mermaid
+flowchart LR
+    M[AXI4-Lite Master] --> AW[Write Address AW]
+    M --> W[Write Data W]
+    AW --> WF[Write Control FSM]
+    W --> WF
+    WF --> RF[Register File]
+    RF --> C[CTRL_REG<br/>0x00 Read / Write]
+    RF --> S[STATUS_REG<br/>0x04 Read Only]
+    WF --> B[Write Response B]
+    AR[Read Address AR] --> R FSM[Read Control FSM]
+    R FSM --> RF
+    R FSM --> R[Read Data / Response R]
+    R --> M
+    B --> M
+```
+
+AW and W are separate handshake channels. The design must remember which has been accepted and only perform the write when the required address and data are available. The read FSM decodes ARADDR, selects register data, and holds the read response until the R-channel handshake completes.
+
+### RTL Designer Agent mindflow
+
+```mermaid
+flowchart TD
+    A[AXI4-Lite spec + register map] --> B[Extract interface, reset and protocol rules]
+    B --> C[Plan register file and read/write FSMs]
+    C --> D[Generate synthesizable SystemVerilog RTL]
+    D --> E[Review handshakes, strobes, responses and reset]
+    E --> F[Lint / compile with available tools]
+    F --> G[Inspect findings and correct source if needed]
+    G --> E
+    E --> H[Document RTL, review and execution evidence]
+    H --> I[Human review]
+```
+
+The agent is an implementation assistant—not a substitute for protocol expertise or independent verification. RTL presence, lint/compile results and passing simulation are distinct claims; consult the saved reports for the evidence actually available.
