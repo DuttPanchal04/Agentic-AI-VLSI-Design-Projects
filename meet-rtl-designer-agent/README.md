@@ -87,6 +87,23 @@ The peripheral has separate write and read paths. Both paths access the same reg
 
 The agent’s workflow can be read as a simple engineering sequence:
 
+### RTL Designer Agent mindflow
+
+```mermaid
+flowchart TD
+    A[AXI4-Lite spec + register map] --> B[Extract interface, reset and protocol rules]
+    B --> C[Plan register file and read/write FSMs]
+    C --> D[Generate synthesizable SystemVerilog RTL]
+    D --> E[Review handshakes, strobes, responses and reset]
+    E --> F[Lint / compile with available tools]
+    F --> G[Inspect findings and correct source if needed]
+    G --> E
+    E --> H[Document RTL, review and execution evidence]
+    H --> I[Human review]
+```
+
+The agent is an implementation assistant—not a substitute for protocol expertise or independent verification. RTL presence, lint/compile results and passing simulation are distinct claims; consult the saved reports for the evidence actually available.
+
 - **Specification →** understand interface signals, register map, reset requirements and protocol rules.
 - **Architecture →** plan the register bank and separate read/write control FSMs.
 - **RTL generation →** write synthesizable SystemVerilog from the approved requirements and architecture.
