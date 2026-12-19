@@ -25,14 +25,6 @@ Give the agent a VCD file and a focused task prompt. The agent reads the wavefor
 - [Output/vcd_analysis_summary.txt](Output/vcd_analysis_summary.txt) — detailed waveform analysis
 - [Screenshots/](Screenshots/) — GTKWave and agent workflow captures
 
-## ⚠️ Scope and Evidence
-
-This project analyzes an existing 8-bit ALU VCD. It does not generate the waveform from the arbiter UVM environment and must not be presented as evidence that the UVM simulation passed or that a design bug was confirmed. The report is an agent-produced interpretation of the supplied trace; engineering conclusions should be checked against the RTL, testbench and original simulation context.
-
-## 🙏 Credits
-
-Workflow uses [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam].
-
 ## 🧭 Waveform Debugging Architecture and Agent Mindflow
 
 ### VCD analysis pipeline
@@ -74,3 +66,11 @@ The GTKWave screenshot below is from the supplied 8-bit ALU VCD. It gives a quic
 [Input VCD](Input/test_alu_8bit.vcd) · [Full analysis report](Output/vcd_analysis_summary.txt)
 
 **Important:** the VCD report itself notes an initial TB/DUT input mismatch and that the trace appears truncated at the end. Treat analysis as an agent-generated interpretation and check findings against the actual RTL, testbench and simulation context before concluding a design bug.
+
+## ⚠️ Scope and Evidence
+
+This project analyzes an existing 8-bit ALU VCD. It does not generate the waveform from the arbiter UVM environment and must not be presented as evidence that the UVM simulation passed or that a design bug was confirmed. The report is an agent-produced interpretation of the supplied trace; engineering conclusions should be checked against the RTL, testbench and original simulation context.
+
+## 🙏 Credits
+
+Workflow uses [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam].
