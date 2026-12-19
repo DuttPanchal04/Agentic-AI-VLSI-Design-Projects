@@ -1,0 +1,273 @@
+# Project: AI Agent RTL Design and Simulation Demo Using Icarus Verilog and GTKWave
+
+Act as an experienced RTL design engineer and digital verification engineer.
+
+I want to create a simple, fully working Verilog design and simulation project to demonstrate how an AI agent can interact with EDA tools.
+
+The goal is to show the following workflow:
+
+AI Agent → RTL Design → Testbench Generation → EDA Tool Execution → Simulation Results → Waveform Inspection → Debugging → Final Report
+
+Use Claude Code's direct terminal access to execute the entire workflow.
+
+Do not just write code and tell me to run it manually.
+
+## 1. Project Objective
+
+Design and verify a 4-bit combinational Arithmetic Logic Unit (ALU) using Verilog-2001.
+
+Use:
+- Icarus Verilog for compilation and simulation
+- GTKWave for waveform inspection
+- Linux/Ubuntu or Ubuntu WSL terminal
+- Standard Verilog RTL
+- Standard Verilog testbench
+
+Do not use:
+- SystemVerilog
+- UVM
+- Vivado
+- Verilator
+- External APIs
+- AI APIs
+- Paid tools
+
+The project must be simple, quick to simulate, easy to understand, and suitable for a LinkedIn article demonstrating AI-assisted EDA automation.
+
+## 2. Design Specification
+
+Create a module named:
+
+`alu_4bit`
+
+Inputs:
+
+- `input [3:0] A`
+- `input [3:0] B`
+- `input [2:0] opcode`
+
+Outputs:
+
+- `output reg [3:0] result`
+- `output reg carry`
+- `output reg zero`
+
+The ALU must be combinational.
+
+Use Verilog-2001 syntax.
+
+Implement these operations:
+
+| Opcode | Operation |
+|---|---|
+| 000 | A + B |
+| 001 | A - B |
+| 010 | A AND B |
+| 011 | A OR B |
+| 100 | A XOR B |
+| 101 | Bitwise NOT of A |
+| 110 | Logical shift left A by 1 |
+| 111 | Logical shift right A by 1 |
+
+Behavior requirements:
+
+1. Addition must generate a 4-bit result and carry-out.
+2. Subtraction must generate a 4-bit result using unsigned arithmetic modulo 16.
+3. Carry output should be meaningful for addition and zero for other operations.
+4. Zero flag must be asserted when result is zero.
+5. All outputs must be assigned in every case to avoid inferred latches.
+6. Use a default case that produces safe deterministic outputs.
+7. Use appropriate intermediate registers/wires to preserve arithmetic width.
+8. Do not use delays in the RTL.
+9. Add clear comments explaining the operations.
+
+## 3. Project Structure
+
+Create this structure:
+
+alu_agent_demo/
+├── rtl/
+│   └── alu_4bit.v
+├── tb/
+│   └── tb_alu_4bit.v
+├── sim/
+│   ├── run_sim.sh
+│   └── Makefile
+├── waves/
+│   └── alu_4bit.vcd
+├── results/
+│   └── simulation_report.md
+└── README.md
+
+If I am already inside an existing project directory, inspect it first and avoid overwriting unrelated files.
+
+## 4. Testbench Specification
+
+Create a self-checking Verilog testbench named:
+
+`tb_alu_4bit`
+
+Test all eight operations.
+
+Include:
+- Addition without carry
+- Addition with carry
+- Addition of zero
+- Subtraction where A > B
+- Subtraction where A = B
+- Subtraction where A < B
+- AND operation
+- OR operation
+- XOR operation
+- NOT operation
+- Left shift
+- Right shift
+- Zero-result checks
+- Boundary-value cases
+- Multiple input combinations for each opcode
+
+Use a task to apply inputs, wait for combinational settling, and check expected outputs.
+
+The testbench must calculate expected results independently of the DUT implementation.
+
+Use `$display` for test reporting.
+
+Use `$error` or `$fatal` for mismatches.
+
+Track:
+- Total tests
+- Passed tests
+- Failed tests
+
+Print a clear final summary.
+
+If any test fails, simulation must report failure.
+
+Generate waveform data using:
+
+`$dumpfile("waves/alu_4bit.vcd");`
+
+`$dumpvars(0, tb_alu_4bit);`
+
+Do not claim success until the simulation has actually completed.
+
+## 5. Execute the EDA Flow
+
+Check that the following tools exist:
+
+`iverilog -V`
+
+`vvp -V`
+
+`gtkwave --version`
+
+`which iverilog`
+
+`which vvp`
+
+`which gtkwave`
+
+If Icarus is installed, use it directly.
+
+If GTKWave is installed, verify it can be launched.
+
+Do not reinstall working tools unnecessarily.
+
+Compile and simulate using the appropriate commands, such as:
+
+`iverilog -g2005 -o sim/alu_sim rtl/alu_4bit.v tb/tb_alu_4bit.v`
+
+`vvp sim/alu_sim`
+
+Adapt commands to the actual project directory and environment.
+
+## 6. Debugging Requirements
+
+If compilation or simulation fails:
+
+1. Capture the actual error.
+2. Inspect the relevant source.
+3. Determine whether the issue is syntax, elaboration, testbench, logic, or simulator configuration.
+4. Fix the root cause.
+5. Recompile.
+6. Rerun simulation.
+7. Confirm the result.
+
+Do not suppress errors or weaken testbench checks to make the simulation pass.
+
+If the DUT has a defect, explain it and fix it only when justified by the specification.
+
+If the testbench has incorrect expected values, fix the testbench and document why.
+
+## 7. Waveform Demonstration
+
+Generate a VCD waveform.
+
+Verify that the VCD file exists and is nonempty.
+
+If GTKWave is available in the graphical WSL environment:
+- Launch GTKWave.
+- Load the generated VCD.
+- Inspect the A, B, opcode, result, carry, and zero signals.
+- Verify the waveform contains meaningful transitions.
+
+If GTKWave cannot be launched because the environment lacks graphical support, do not block the simulation. Report the issue and preserve the VCD so I can open it from Windows.
+
+Do not claim GTKWave inspection was completed if it was not.
+
+## 8. Agent Workflow Demonstration
+
+Document the workflow showing what Claude Code actually performed:
+
+1. Read the design specification.
+2. Generated Verilog RTL.
+3. Generated a self-checking testbench.
+4. Invoked Icarus Verilog.
+5. Compiled the design.
+6. Executed the simulation.
+7. Read simulation logs.
+8. Detected and debugged any failures.
+9. Generated VCD waveform data.
+10. Used GTKWave or preserved the waveform for inspection.
+11. Produced a final verification report.
+
+Clearly distinguish actual automated tool execution from manual waveform inspection.
+
+## 9. Final Deliverables
+
+Produce:
+
+- `rtl/alu_4bit.v`
+- `tb/tb_alu_4bit.v`
+- Simulation script
+- Makefile
+- VCD waveform
+- Simulation report
+- README
+
+The report must include:
+- Tool versions
+- Compilation command
+- Simulation command
+- Number of tests
+- Number passed
+- Number failed
+- Final simulation status
+- Waveform file location
+- Any remaining limitations
+
+The README must explain how to run the project using Icarus Verilog and GTKWave.
+
+## 10. Execution Rules
+
+- Perform all feasible steps directly using terminal access.
+- Do not ask me to run commands you can run yourself.
+- Do not claim simulation passed without actual execution.
+- Do not fabricate waveform screenshots or tool results.
+- Do not use SystemVerilog or UVM.
+- Keep the project small and easy to reproduce.
+- Prioritize a working simulation over unnecessary features.
+
+Start by checking the current directory and available tools. Then create, compile, simulate, debug, and document the project.
+
+Complete the task end-to-end.

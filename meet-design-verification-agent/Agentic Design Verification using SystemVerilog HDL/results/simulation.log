@@ -1,0 +1,127 @@
+VCD info: dumpfile ../waves/alu_4bit.vcd opened for output.
+============================================
+Starting ALU 4-bit Self-Checking Testbench
+============================================
+
+--- Test Group 1: Addition (opcode=000) ---
+PASS:  8 (no carry)
+      A=0011 B=0101 opcode=000 | result=1000 carry=0 zero=0
+PASS:  3 (no carry)
+      A=0001 B=0010 opcode=000 | result=0011 carry=0 zero=0
+PASS:  1 (carry=1)
+      A=1000 B=1001 opcode=000 | result=0001 carry=1 zero=0
+PASS:  0 (carry=1)
+      A=1111 B=0001 opcode=000 | result=0000 carry=1 zero=1
+PASS:  0 (carry=1)
+      A=0111 B=1001 opcode=000 | result=0000 carry=1 zero=1
+PASS: D: 0 + 5 = 5
+      A=0000 B=0101 opcode=000 | result=0101 carry=0 zero=0
+PASS:  10 + 0 = 10
+      A=1010 B=0000 opcode=000 | result=1010 carry=0 zero=0
+
+--- Test Group 2: Subtraction (opcode=001) ---
+PASS: : 10 - 3 = 7
+      A=1010 B=0011 opcode=001 | result=0111 carry=0 zero=0
+PASS:  15 - 5 = 10
+      A=1111 B=0101 opcode=001 | result=1010 carry=0 zero=0
+PASS:  = 0 (zero=1)
+      A=0111 B=0111 opcode=001 | result=0000 carry=0 zero=1
+PASS:  = 0 (zero=1)
+      A=0000 B=0000 opcode=001 | result=0000 carry=0 zero=1
+PASS:  (modulo 16)
+      A=0011 B=1010 opcode=001 | result=1001 carry=1 zero=0
+PASS:  (modulo 16)
+      A=0000 B=0001 opcode=001 | result=1111 carry=1 zero=0
+PASS:  (modulo 16)
+      A=0101 B=1111 opcode=001 | result=0110 carry=1 zero=0
+
+--- Test Group 3: Bitwise AND (opcode=010) ---
+PASS:  1100 = 1000
+      A=1010 B=1100 opcode=010 | result=1000 carry=0 zero=0
+PASS: 000 (zero=1)
+      A=1111 B=0000 opcode=010 | result=0000 carry=0 zero=1
+PASS: 000 (zero=1)
+      A=0101 B=1010 opcode=010 | result=0000 carry=0 zero=1
+PASS:  1111 = 1111
+      A=1111 B=1111 opcode=010 | result=1111 carry=0 zero=0
+
+--- Test Group 4: Bitwise OR (opcode=011) ---
+PASS:  1100 = 1110
+      A=1010 B=1100 opcode=011 | result=1110 carry=0 zero=0
+PASS: 000 (zero=1)
+      A=0000 B=0000 opcode=011 | result=0000 carry=0 zero=1
+PASS:  1010 = 1111
+      A=0101 B=1010 opcode=011 | result=1111 carry=0 zero=0
+PASS:  0010 = 0011
+      A=0001 B=0010 opcode=011 | result=0011 carry=0 zero=0
+
+--- Test Group 5: Bitwise XOR (opcode=100) ---
+PASS:  1100 = 0110
+      A=1010 B=1100 opcode=100 | result=0110 carry=0 zero=0
+PASS: 000 (zero=1)
+      A=1111 B=1111 opcode=100 | result=0000 carry=0 zero=1
+PASS:  1010 = 1111
+      A=0101 B=1010 opcode=100 | result=1111 carry=0 zero=0
+PASS:  1111 = 1111
+      A=0000 B=1111 opcode=100 | result=1111 carry=0 zero=0
+
+--- Test Group 6: Bitwise NOT (opcode=101) ---
+PASS:  ~1010 = 0101
+      A=1010 B=0000 opcode=101 | result=0101 carry=0 zero=0
+PASS: 000 (zero=1)
+      A=1111 B=0000 opcode=101 | result=0000 carry=0 zero=1
+PASS:  ~0000 = 1111
+      A=0000 B=0000 opcode=101 | result=1111 carry=0 zero=0
+PASS:  ~0101 = 1010
+      A=0101 B=0000 opcode=101 | result=1010 carry=0 zero=0
+
+--- Test Group 7: Logical Shift Left (opcode=110) ---
+PASS:  << 1 = 0010
+      A=0001 B=0000 opcode=110 | result=0010 carry=0 zero=0
+PASS: 000 (zero=1)
+      A=1000 B=0000 opcode=110 | result=0000 carry=0 zero=1
+PASS:  << 1 = 1010
+      A=0101 B=0000 opcode=110 | result=1010 carry=0 zero=0
+PASS:  << 1 = 0110
+      A=0011 B=0000 opcode=110 | result=0110 carry=0 zero=0
+
+--- Test Group 8: Logical Shift Right (opcode=111) ---
+PASS:  >> 1 = 0100
+      A=1000 B=0000 opcode=111 | result=0100 carry=0 zero=0
+PASS: 000 (zero=1)
+      A=0001 B=0000 opcode=111 | result=0000 carry=0 zero=1
+PASS:  >> 1 = 0501
+      A=1010 B=0000 opcode=111 | result=0101 carry=0 zero=0
+PASS:  >> 1 = 0111
+      A=1111 B=0000 opcode=111 | result=0111 carry=0 zero=0
+
+--- Test Group 9: Boundary Value Cases ---
+PASS:  14 (carry=1)
+      A=1111 B=1111 opcode=000 | result=1110 carry=1 zero=0
+PASS:  = 0 (zero=1)
+      A=1111 B=1111 opcode=001 | result=0000 carry=0 zero=1
+PASS:  15 & 15 = 15
+      A=1111 B=1111 opcode=010 | result=1111 carry=0 zero=0
+PASS:  15 | 15 = 15
+      A=1111 B=1111 opcode=011 | result=1111 carry=0 zero=0
+PASS:  = 0 (zero=1)
+      A=0000 B=0000 opcode=000 | result=0000 carry=0 zero=1
+PASS:  = 0 (zero=1)
+      A=0000 B=0000 opcode=001 | result=0000 carry=0 zero=1
+PASS:  0 (carry=1)
+      A=1000 B=1000 opcode=000 | result=0000 carry=1 zero=1
+
+--- Test Group 10: Default Case (Invalid Opcode) ---
+PASS: Default case - outputs safe values
+
+============================================
+TEST SUMMARY
+============================================
+Total Tests:  46
+Passed:       46
+Failed:       0
+
+*** ALL TESTS PASSED ***
+Simulation Status: SUCCESS
+============================================
+
