@@ -79,3 +79,45 @@ The included Vivado Tcl and experimental Verilator scripts are retained as work-
 ## 🙏 Credits
 
 Created as an independent experiment using [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam](https://github.com/KishoreDamam) and [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
+
+## 🏗️ UVM Verification Architecture and Agent Mindflow
+
+### UVM testbench architecture
+
+```mermaid
+flowchart TB
+    T[Test / Sequence] --> SQ[Sequencer]
+    SQ --> DR[Driver]
+    DR --> IF[Arbiter Interface]
+    IF --> DUT[2-Client Round-Robin Arbiter]
+    DUT --> IF
+    IF --> MON[Monitor]
+    MON --> AP[Observed Transaction / Analysis Port]
+    AP --> SB[Scoreboard / Reference Model]
+    AP --> FC[Functional Coverage Model]
+    DUT --> AS[Assertions / Protocol Checks]
+    SB --> RES[Expected checks and result reporting]
+    FC --> COV[Coverage goals / bins]
+```
+
+The testbench is designed to drive requests and ready/backpressure, observe accepted grants, compare behavior against a reference model, and collect coverage samples. Assertions and coverage are verification components in the source/planning artifacts; their successful execution and coverage closure have not yet been demonstrated.
+
+### DV Agent mindflow
+
+```mermaid
+flowchart TD
+    A[Read arbiter specification and RTL] --> B[Extract requirements and corner cases]
+    B --> C[Create verification plan and traceability]
+    C --> D[Design UVM components and transaction flow]
+    D --> E[Write sequences, directed and random tests]
+    E --> F[Add scoreboard, assertions and coverage model]
+    F --> G[Review source and simulator compatibility]
+    G --> H[Attempt compile / simulation integration]
+    H --> I{Successful run demonstrated?}
+    I -->|No: current status| J[Record blockers; no PASS or coverage closure claim]
+    I -->|Yes in future| K[Analyze logs, failures and coverage]
+    J --> L[Human review and next iteration]
+    K --> L
+```
+
+This diagram describes the planned UVM verification architecture and agent workflow. The current project status remains **source and planning artifacts complete; Vivado/xsim and Verilator end-to-end simulation unresolved**.
