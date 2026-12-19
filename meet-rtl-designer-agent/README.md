@@ -47,39 +47,54 @@ The workflow uses VLSI-agkit skills such as SystemVerilog coding, FSM design, AX
 
 ### AXI4-Lite Slave Peripheral Architecture
 
-```mermaid
-flowchart LR
-    M[AXI4-Lite Master] --> AW[Write Address AW]
-    M --> W[Write Data W]
-    AW --> WF[Write Control FSM]
-    W --> WF
-    WF --> RF[Register File]
-    RF --> C[CTRL_REG<br/>0x00 Read / Write]
-    RF --> S[STATUS_REG<br/>0x04 Read Only]
-    WF --> B[Write Response B]
-    AR[Read Address AR] --> R FSM[Read Control FSM]
-    R FSM --> RF
-    R FSM --> R[Read Data / Response R]
-    RD --> M
-    B --> M
+The peripheral has separate write and read paths. Both paths access the same register bank, but each follows its own AXI4-Lite handshakes.
+
+**Write path**
+
+1. The AXI4-Lite master sends the write address on the **AW channel** and write data/byte strobes on the **W channel**. These handshakes can happen independently.
+2. The **Write Control FSM** tracks which channel transfers have been accepted. It waits until both the address and data are available before updating a register.
+3. The **Register File** decodes the address and applies the write to **CTRL_REG (0x00)** using the accepted byte strobes. **STATUS_REG (0x04)** is read-only and must not be changed by a write.
+4. After handling the write, the peripheral returns a write response on the **B channel**. The response remains valid until the master accepts it with READY.
+
+**Read path**
+
+1. The master presents a read address on the **AR channel**.
+2. The **Read Control FSM** accepts the address, decodes it and selects the corresponding register value from the Register File.
+3. The peripheral presents the data and response on the **R channel**. It holds them stable while waiting for the master’s READY handshake to complete.
+4. The register map defines **CTRL_REG (0x00)** as read/write and **STATUS_REG (0x04)** as read-only with the specified constant value.
+
+**Block-level view**
+
+```text
+                         AXI4-Lite Master
+                          /            \
+                 Write channels      Read channels
+                  AW + W                 AR
+                     |                    |
+              Write Control FSM     Read Control FSM
+                     |                    |
+                     +------ Register File ------+
+                            |             |
+                       CTRL_REG       STATUS_REG
+                       0x00 R/W        0x04 R/O
+                     |                    |
+                 B response          R data/response
+                     \                    /
+                       AXI4-Lite Master
 ```
 
-AW and W are separate handshake channels. The design must remember which has been accepted and only perform the write when the required address and data are available. The read FSM decodes ARADDR, selects register data, and holds the read response until the R-channel handshake completes.
+### RTL Designer Agent Mindflow
 
-### RTL Designer Agent mindflow
+The agent’s workflow can be read as a simple engineering sequence:
 
-```mermaid
-flowchart TD
-    A[AXI4-Lite spec + register map] --> B[Extract interface, reset and protocol rules]
-    B --> C[Plan register file and read/write FSMs]
-    C --> D[Generate synthesizable SystemVerilog RTL]
-    D --> E[Review handshakes, strobes, responses and reset]
-    E --> F[Lint / compile with available tools]
-    F --> G[Inspect findings and correct source if needed]
-    G --> E
-    E --> H[Document RTL, review and execution evidence]
-    H --> I[Human review]
-```
+- **Specification →** understand interface signals, register map, reset requirements and protocol rules.
+- **Architecture →** plan the register bank and separate read/write control FSMs.
+- **RTL generation →** write synthesizable SystemVerilog from the approved requirements and architecture.
+- **Review →** inspect handshake behavior, byte strobes, register permissions, reset and response handling.
+- **Tool checks →** run available lint/compile checks and inspect the actual logs.
+- **Iteration →** fix confirmed issues and repeat relevant checks.
+- **Documentation →** save the prompt, architecture notes, review report and execution evidence.
+- **Human review →** validate design intent and results; the agent’s output is not automatically sign-off.
 
 The agent is an implementation assistant—not a substitute for protocol expertise or independent verification. RTL presence, lint/compile results and passing simulation are distinct claims; consult the saved reports for the evidence actually available.
 
