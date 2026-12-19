@@ -87,7 +87,7 @@ flowchart LR
     AR[Read Address AR] --> R FSM[Read Control FSM]
     R FSM --> RF
     R FSM --> R[Read Data / Response R]
-    R --> M
+    RD --> M
     B --> M
 ```
 
