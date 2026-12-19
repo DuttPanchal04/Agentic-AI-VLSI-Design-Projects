@@ -45,7 +45,7 @@ The workflow uses VLSI-agkit skills such as SystemVerilog coding, FSM design, AX
 
 ## 🏗️ Architecture and Agent Mindflow
 
-### Peripheral architecture (conceptual)
+### AXI4-Lite Slave Peripheral Architecture
 
 ```mermaid
 flowchart LR
