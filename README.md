@@ -1,4 +1,4 @@
-# 🤖 Agentic AI for VLSI Design Projects
+# 🤖 Agentic AI for VLSI Chip Design Projects
 
 A practical, evidence-focused portfolio exploring how specialized AI agents can assist semiconductor design and verification workflows. This repository documents agent-led engineering tasks, the generated artifacts, tool interactions, reviews, and known limitations—not a claim that AI replaces experienced engineers.
 
@@ -75,16 +75,6 @@ A separate agent task analyzes a provided 8-bit ALU VCD file. It reads waveform 
 - Reproducible prompts, sources, scripts, and logs
 - Clear disclosure of tool limitations and incomplete flows
 
-## 🙏 Acknowledgement
-
-This portfolio uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit), created by [Kishore Damam](https://github.com/KishoreDamam). Thanks to Kishore for sharing the kit and its VLSI-focused agent workflows. The kit remains its author's work; this repository documents independent experiments using it.
-
-## 🔭 Future Work
-
-Further projects will explore simulator integration, more practical agent-to-EDA workflows, and additional VLSI agent roles. The current UVM simulation issue is explicitly left as an open engineering task rather than represented as solved.
-
-⭐ Feedback and suggestions are welcome.
-
 ## 🧠 How the Agents Work
 
 **RTL Designer Agent** focuses on producing a hardware implementation from requirements. It interprets the specification, plans the datapath/control and FSMs, generates RTL, then reviews the source and records tool-check evidence. The engineer remains responsible for reviewing protocol correctness and deciding whether the design is ready.
@@ -106,10 +96,12 @@ flowchart TD
     H --> I[Human engineering review]
 ```
 
-### Waveform debugging snapshot
+## 🙏 Acknowledgement
 
-The separate waveform-debugging exercise uses an existing ALU VCD as input; it is not the UVM arbiter waveform.
+This portfolio uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit), created by [Kishore Damam](https://github.com/KishoreDamam). Thanks to Kishore for sharing the kit and its VLSI-focused agent workflows. The kit remains its author's work; this repository documents independent experiments using it.
 
-![GTKWave view of the supplied ALU waveform](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging/Screenshots/open_gtkwave.png)
+## 🔭 Future Work
 
-[Open the waveform-debugging project and report](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging/README.md)
+Further projects will explore simulator integration, more practical agent-to-EDA workflows, and additional VLSI agent roles. The current UVM simulation issue is explicitly left as an open engineering task rather than represented as solved.
+
+⭐ Feedback and suggestions are welcome.
