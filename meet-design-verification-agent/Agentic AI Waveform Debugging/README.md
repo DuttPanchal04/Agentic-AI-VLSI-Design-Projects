@@ -32,3 +32,45 @@ This project analyzes an existing 8-bit ALU VCD. It does not generate the wavefo
 ## 🙏 Credits
 
 Workflow uses [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam].
+
+## 🧭 Waveform Debugging Architecture and Agent Mindflow
+
+### VCD analysis pipeline
+
+```mermaid
+flowchart LR
+    V[VCD input trace] --> P[Parse header, timescale and signal IDs]
+    P --> S[Extract value changes by timestamp]
+    S --> T[Build signal / transition timeline]
+    T --> A[Agent interprets observed behavior]
+    A --> R[Structured analysis report]
+    V --> G[GTKWave visualization]
+    R --> H[Engineer cross-checks report against trace and RTL]
+    G --> H
+```
+
+### Agent mindflow
+
+```mermaid
+flowchart TD
+    A[Receive VCD and debug prompt] --> B[Inspect VCD structure and signal declarations]
+    B --> C[Map signal identifiers to names]
+    C --> D[Track inputs, outputs and time changes]
+    D --> E[Compare observed behavior to expected operation]
+    E --> F[Flag anomalies, missing context or uncertainty]
+    F --> G[Write analysis report with evidence]
+    G --> H[Open trace in GTKWave for human review]
+    H --> I[Engineer validates conclusions against source and test context]
+```
+
+### Visual waveform evidence
+
+The GTKWave screenshot below is from the supplied 8-bit ALU VCD. It gives a quick visual companion to the agent's text report.
+
+![GTKWave waveform from supplied 8-bit ALU trace](Screenshots/open_gtkwave.png)
+
+![Agent waveform analysis summary screenshot](Screenshots/waveform_debug_summary.png)
+
+[Input VCD](Input/test_alu_8bit.vcd) · [Full analysis report](Output/vcd_analysis_summary.txt)
+
+**Important:** the VCD report itself notes an initial TB/DUT input mismatch and that the trace appears truncated at the end. Treat analysis as an agent-generated interpretation and check findings against the actual RTL, testbench and simulation context before concluding a design bug.
