@@ -1,0 +1,337 @@
+# Master Prompt: Agentic RTL Design and Logic Synthesis Experiment Using Open-Source EDA
+
+You are working inside my local VLSI Agent Kit experimentation environment.
+
+I have already installed and configured the following tools:
+
+- Claude Code
+- VLSI Agent Kit: https://github.com/KishoreDamam/VLSI-agkit
+- Verilator
+- Icarus Verilog
+- Yosys
+
+My objective is to experimentally demonstrate an agentic hardware design workflow in which a design requirement is interpreted, RTL is developed, RTL quality is checked, and the resulting design is synthesized and analyzed using open-source EDA tools.
+
+Use the VLSI Agent Kit to perform the RTL design and synthesis tasks.
+
+Do not manually bypass the kit's available workflows by directly generating everything yourself if an appropriate workflow or skill exists in the kit.
+
+First inspect the available project structure, instructions, workflows, and skills. Determine the appropriate workflow for each task based on the kit's actual contents.
+
+Do not invent skills or claim that a particular skill was used unless you verify it exists and actually use it.
+
+## 1. Hardware Design Problem Statement
+
+### Programmable Interrupt Aggregation Peripheral
+
+Modern SoCs and embedded processors interact with multiple hardware peripherals such as timers, communication interfaces, DMA engines, and external devices.
+
+These peripherals can independently generate interrupt requests. A processor may need a compact hardware block that collects interrupt requests, allows software to control which requests are enabled, maintains information about pending interrupts, and notifies the processor when an enabled interrupt requires attention.
+
+Design a small synchronous hardware peripheral suitable for integration into a processor-based system.
+
+The peripheral should support eight independent interrupt sources. Software should be able to control interrupt enablement, inspect pending interrupt information, and clear selected pending requests. The hardware should continue monitoring interrupt sources while software accesses the peripheral.
+
+The design should behave predictably during reset and concurrent hardware/software activity. The peripheral must provide a clean interface to the processor and should be suitable for implementation in a resource-conscious digital design.
+
+The final design must be synthesizable and suitable for a basic open-source RTL-to-logic-synthesis flow.
+
+Treat this paragraph as the initial hardware requirement, not as a proposed implementation.
+
+Derive the actual design architecture, interface details, register behavior, and RTL implementation from this requirement.
+
+Do not simply translate the problem statement into code without first analyzing the design requirements.
+
+## 2. Execution Workflow
+
+Execute the entire experiment in the following order.
+
+### Phase 1: Inspect the Environment
+
+- Inspect the VLSI Agent Kit repository and its instructions.
+- Identify the available workflows and skills relevant to RTL development, RTL quality checking, and logic synthesis.
+- Check the installed versions and accessibility of Verilator, Icarus Verilog, and Yosys.
+- Determine the appropriate way to invoke the kit's workflows using the available environment.
+- Record the tools and workflows actually used.
+
+Do not reinstall existing tools unless a genuine problem requires it.
+
+### Phase 2: RTL Design
+
+Use the VLSI Agent Kit to interpret the problem statement and develop the RTL design.
+
+The workflow should independently derive:
+
+- Functional requirements
+- Hardware interface
+- Register and state behavior
+- Reset behavior
+- Interrupt request handling
+- Software interaction semantics
+- Design architecture
+- Synthesizable RTL implementation
+
+Save the original design requirement and the generated RTL design artifacts.
+
+Do not unnecessarily increase design complexity.
+
+Prefer a compact, understandable design appropriate for a small hardware peripheral.
+
+### Phase 3: RTL Quality Checks
+
+Run RTL quality checks using the installed tools.
+
+Use Verilator for linting and Icarus Verilog for compilation.
+
+Perform the checks on the actual generated RTL.
+
+If errors or warnings occur:
+
+- Analyze the actual messages.
+- Correct genuine RTL problems.
+- Avoid suppressing warnings merely to obtain a clean report.
+- Document any intentionally retained warnings and the reason for retaining them.
+
+Repeat the checks after RTL changes.
+
+Save the commands, logs, reports, and final results.
+
+Do not claim that linting or compilation passed unless the tool execution confirms it.
+
+### Phase 4: Logic Synthesis
+
+Use the VLSI Agent Kit's appropriate synthesis workflow to synthesize the RTL using Yosys.
+
+The synthesis process should:
+
+- Read the generated RTL.
+- Perform the necessary elaboration and synthesis operations.
+- Check for synthesis-related errors.
+- Perform appropriate logic optimization.
+- Generate synthesis statistics.
+- Preserve useful synthesis logs and scripts.
+- Produce a synthesized netlist where supported by the chosen flow.
+
+Use a generic technology-independent synthesis flow unless the environment provides a suitable, verified technology library.
+
+Do not fabricate technology mapping, gate-level area, timing, or power results.
+
+### Phase 5: Synthesis Analysis
+
+Analyze the actual synthesis output.
+
+Document:
+
+- Overall synthesis result
+- Number of inferred registers and flip-flops, where identifiable
+- Combinational logic structure
+- Multiplexers and selection logic
+- Counters and control logic, if inferred
+- Comparators and other relevant logic, if inferred
+- Cell counts and synthesis statistics
+- Optimization performed by Yosys
+- Any changes between pre-optimization and post-optimization statistics, if available
+- Hardware structures that can be understood from the synthesized netlist
+- Potential design optimization opportunities
+
+Explain what the synthesis results reveal about the original RTL.
+
+Distinguish clearly between generic synthesis statistics and actual technology-dependent physical metrics.
+
+If a statistic cannot be extracted reliably, document that limitation instead of estimating it without evidence.
+
+### Phase 6: Final Technical Summary
+
+Generate a concise but technically meaningful experiment summary covering:
+
+- Original hardware requirement
+- Design interpretation
+- RTL implementation overview
+- RTL quality check results
+- Synthesis execution results
+- Synthesis statistics
+- Key observations
+- Limitations of the experiment
+- What this demonstrates about an agentic RTL-to-synthesis workflow
+
+Use actual execution results only.
+
+## 3. Repository Structure
+
+Organize the experiment into a clean, professional, GitHub-ready project structure.
+
+Use the following as the preferred structure. Adjust it only if the actual kit workflow or tool execution requires a better organization.
+
+agentic_interrupt_controller/
+|
+|-- README.md
+|
+|-- problem_statement/
+|   |-- original_requirement.md
+|   |-- design_prompt.md
+|   |-- requirement_analysis.md
+|
+|-- rtl/
+|   |-- interrupt_controller.sv
+|   |-- supporting_rtl_files_if_required
+|
+|-- lint/
+|   |-- verilator/
+|   |   |-- commands.md
+|   |   |-- lint.log
+|   |   |-- lint_summary.md
+|   |
+|   |-- iverilog/
+|       |-- commands.md
+|       |-- compile.log
+|       |-- compile_summary.md
+|
+|-- synthesis/
+|   |-- yosys/
+|   |   |-- synthesis.ys
+|   |   |-- synthesis.log
+|   |   |-- synthesis_statistics.txt
+|   |   |-- synthesis_summary.md
+|   |   |-- synthesized_netlist.v
+|   |
+|   |-- analysis/
+|       |-- inferred_hardware.md
+|       |-- optimization_analysis.md
+|       |-- synthesis_results.md
+|
+|-- reports/
+|   |-- final_experiment_report.md
+|   |-- tool_execution_summary.md
+|   |-- results_summary.md
+|
+|-- documentation/
+|   |-- architecture.md
+|   |-- design_decisions.md
+|   |-- rtl_explanation.md
+|   |-- synthesis_flow.md
+|
+|-- screenshots/
+|   |-- README.md
+|
+|-- scripts/
+|   |-- run_lint.sh
+|   |-- run_iverilog.sh
+|   |-- run_synthesis.sh
+|   |-- run_all.sh
+|
+|-- results/
+|   |-- actual_tool_outputs
+|
+|-- .gitignore
+
+The structure above is a guideline. Keep the repository practical and avoid creating empty files or unnecessary folders.
+
+Store large intermediate artifacts only when they provide meaningful value.
+
+Do not include local absolute paths, personal machine details, private environment information, or unnecessary tool installation logs in public documentation.
+
+## 4. README Requirements
+
+Create a professional README.md suitable for publishing on GitHub.
+
+Include:
+
+1. Project title
+2. Overview
+3. Real-world motivation
+4. Original hardware problem statement
+5. Experiment objectives
+6. Workflow and tools used
+7. Design architecture
+8. RTL implementation overview
+9. RTL linting and compilation
+10. Yosys synthesis flow
+11. Actual synthesis results
+12. Key synthesis observations
+13. Project folder structure
+14. Reproduction instructions
+15. Tool prerequisites
+16. Limitations
+17. Final experiment summary
+18. Acknowledgment of the VLSI Agent Kit repository and its original author
+
+Keep the README beginner-friendly while retaining technical accuracy.
+
+Do not turn it into a promotional document for the agent kit.
+
+Present it as an independent practical experiment demonstrating agentic hardware design and synthesis.
+
+## 5. Documentation and Evidence
+
+Document the workflow as an engineering experiment.
+
+Preserve:
+
+- The exact initial problem statement
+- The actual prompt used for the design workflow
+- Design interpretation and decisions
+- Generated RTL
+- Actual linting commands and results
+- Actual compilation commands and results
+- Yosys synthesis scripts and logs
+- Synthesis statistics
+- Final technical analysis
+- Summary of the tools and workflows used
+
+Where practical, include the exact commands required to reproduce the experiment.
+
+Generate clean, readable Markdown reports.
+
+Create a screenshot checklist in screenshots/README.md identifying useful terminal output, synthesis statistics, and RTL artifacts that I can capture for GitHub and LinkedIn.
+
+Do not fabricate screenshots or execution results.
+
+## 6. Quality Requirements
+
+- Keep the RTL design small and practical.
+- Use synthesizable SystemVerilog or Verilog.
+- Follow good RTL coding conventions.
+- Make the design easy to understand and reproduce.
+- Do not introduce unnecessary dependencies.
+- Do not require commercial EDA tools.
+- Do not use paid AI APIs.
+- Do not fabricate simulation, lint, compilation, or synthesis results.
+- Clearly distinguish completed tasks from tasks that could not be completed.
+- Keep generated files organized.
+- Ensure all documentation agrees with the actual RTL and tool outputs.
+- Ensure the final project can be shared publicly without exposing private information.
+
+## 7. Final Execution Instructions
+
+Execute the experiment rather than merely providing instructions for how I could execute it.
+
+Start by inspecting the VLSI Agent Kit and the available environment.
+
+Then proceed through the design, linting, compilation, synthesis, analysis, and documentation phases.
+
+If the workflow encounters an error, investigate and fix it when reasonable.
+
+If a tool or workflow cannot be used, document the reason and continue with the remaining feasible tasks.
+
+Do not stop after generating the RTL.
+
+Do not stop after running lint.
+
+Complete the synthesis and analysis stages as well.
+
+At the end, provide a concise final report containing:
+
+- The final project directory
+- The generated RTL files
+- The tools and workflows used
+- Verilator lint result
+- Icarus Verilog compilation result
+- Yosys synthesis result
+- Key synthesis statistics
+- Important design observations
+- Any unresolved issues or limitations
+- A list of the most useful files for reviewing the experiment
+
+The final deliverable should be a technically accurate, well-documented, GitHub-ready experiment that I can share with the VLSI community and use as evidence of my practical exploration of agentic RTL design and synthesis using open-source EDA tools.
+
+Begin now.
