@@ -1,29 +1,31 @@
 # 🤖 Agentic AI for VLSI Chip Design Projects
 
-A practical, evidence-focused portfolio exploring how specialized AI agents can assist semiconductor design and verification workflows. This repository documents agent-led engineering tasks, the generated artifacts, tool interactions, reviews, and known limitations—not a claim that AI replaces experienced engineers.
+A practical, evidence-focused portfolio exploring how specialized AI agents can assist semiconductor design and verification workflows. This repository documents agent-led engineering tasks, generated artifacts, tool interactions, reviews, and known limitations—not a claim that AI replaces experienced engineers.
 
-Built with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and the [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) skill/workflow kit by [Kishore Damam](https://github.com/KishoreDamam).
+Built with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit), the VLSI-focused skill/workflow kit created by [Kishore Damam](https://github.com/KishoreDamam).
 
 ## 🧭 Project Map
 
-| Project | Design / input | What the agent demonstrates | Status |
+| Project | Design / input | What it demonstrates | Status |
 |---|---|---|---|
-| [🤖 RTL Designer Agent](meet-rtl-designer-agent) | 32-bit AXI4-Lite slave peripheral | Specification interpretation, architecture/FSM planning, RTL generation, review and documentation | RTL and supporting project artifacts complete; see project report for verification evidence |
-| [🧪 DV Agent — SystemVerilog HDL](meet-design-verification-agent/Agentic%20Design%20Verification%20using%20SystemVerilog%20HDL) | 4-bit combinational ALU | Testbench creation, simulator invocation, self-checking tests, logs and VCD generation using Icarus Verilog | Open-source simulation workflow and artifacts are documented; check committed report/log for exact run evidence |
-| [🧪 DV Agent — SystemVerilog + UVM](meet-design-verification-agent/Agentic%20Design%20Verification%20using%20SystemVerilog%20and%20UVM) | 2-client round-robin arbiter with backpressure | Verification plan, UVM architecture/source, directed/random test intent, scoreboard, assertions, coverage model and verification reasoning | UVM source/artifacts completed; **Vivado/xsim and Verilator simulation integration remains unresolved** |
-| [🔎 DV Agent — Waveform Debugging](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging) | Supplied 8-bit ALU VCD | Agent reads waveform, analyzes signal activity/timing, produces a structured report; GTKWave supports visual review | Analysis artifacts and screenshots included; this is a waveform-analysis exercise, not arbiter simulation evidence |
+| [🤖 RTL Designer Agent](meet-rtl-designer-agent) | 32-bit AXI4-Lite slave peripheral | Requirement interpretation, architecture/FSM planning, RTL generation and review | RTL and supporting artifacts complete; consult its report for verification evidence |
+| [🧪 DV Agent — SystemVerilog HDL](meet-design-verification-agent/Agentic%20Design%20Verification%20using%20SystemVerilog%20HDL) | 4-bit combinational ALU | Testbench creation, simulator invocation, self-checking tests, logs and VCD using Icarus Verilog | Open-source simulation artifacts documented |
+| [🧪 DV Agent — SystemVerilog + UVM](meet-design-verification-agent/Agentic%20Design%20Verification%20using%20SystemVerilog%20and%20UVM) | 2-client round-robin arbiter with backpressure | Verification plan, UVM architecture/source, scoreboard, assertions and coverage planning | UVM source/artifacts completed; simulator integration remains unresolved |
+| [🔎 DV Agent — Waveform Debugging](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging) | Supplied 8-bit ALU VCD | Waveform reading, signal activity/timing analysis and structured reporting | Analysis and screenshots included; not arbiter simulation evidence |
+| [⚙️ Synthesis Agent — RTL to Yosys](meet-synthesis-agent) | Programmable 8-source interrupt aggregation peripheral | Requirement-to-RTL workflow, linting, compilation, simulation, Yosys synthesis, generic-cell analysis and skill/workflow documentation | First synthesis experiment completed; see logs and report for exact results |
 
 ## 📚 How to Explore
 
 1. Start with the relevant project's README.
-2. Read the specification or input artifact before looking at generated outputs.
-3. Inspect prompts, agent workflow/reasoning, source code, reports, and screenshots.
-4. Distinguish **generated**, **reviewed**, **compiled**, **simulated**, and **passed**. These are separate milestones.
-5. For runnable projects, use the documented tools and commands and confirm the result from real logs.
+2. Read the original specification or input artifact before reviewing generated outputs.
+3. Inspect prompts, architecture notes, RTL/testbench, scripts, reports and screenshots.
+4. Distinguish **generated**, **reviewed**, **compiled**, **simulated**, **synthesized**, and **passed**. These are separate milestones.
+5. For runnable projects, follow documented commands and confirm results from committed logs.
+6. Treat AI-generated design and analysis as engineering work requiring human review.
 
 ## 🧩 RTL Designer Agent
 
-The RTL project targets a 32-bit AXI4-Lite slave peripheral with a control register and a read-only status register. Its artifacts cover the problem statement, architecture and read/write FSM notes, SystemVerilog RTL, design prompt, execution summary, and RTL review report.
+The RTL project targets a 32-bit AXI4-Lite slave peripheral with a control register and a read-only status register. Artifacts cover the problem statement, architecture and read/write FSM notes, SystemVerilog RTL, design prompt, execution summary and RTL review report.
 
 - [Project guide](meet-rtl-designer-agent/README.md)
 - [AXI4-Lite specification](meet-rtl-designer-agent/problem-statement/axi4_lite_specification.md)
@@ -32,65 +34,81 @@ The RTL project targets a 32-bit AXI4-Lite slave peripheral with a control regis
 - [RTL review report](meet-rtl-designer-agent/review/rtl_review_report.md)
 - [Agent execution summary](meet-rtl-designer-agent/results/execution_summary.md)
 
-## 🧪 Design Verification Agent: Three Independent Exercises
-
-The DV work is split into separate projects to show different verification tasks and avoid presenting them as one monolithic flow.
+## 🧪 Design Verification Agent: Three Exercises
 
 ### 1. SystemVerilog HDL design + testbench
 
-A compact 4-bit ALU exercise with RTL and a self-checking testbench. The project includes simulation scripts/Makefile, logs, a VCD waveform, and screenshots. It is the lightweight example for demonstrating direct agent-to-EDA interaction using Icarus Verilog and GTKWave.
+A compact 4-bit ALU exercise with RTL and a self-checking testbench. Includes simulation scripts/Makefile, logs, VCD waveform and screenshots. Demonstrates direct agent-to-EDA interaction using Icarus Verilog and GTKWave.
 
 [Open the project README](meet-design-verification-agent/Agentic%20Design%20Verification%20using%20SystemVerilog%20HDL/README.md)
 
 ### 2. SystemVerilog + UVM
 
-A 2-client round-robin arbiter supporting request arbitration and downstream backpressure. The work includes design/specification material, verification planning, UVM components, directed and random test classes, scoreboard/reference-model logic, SVA/assertion and coverage planning, scripts, agent outputs, screenshots, and workflow documentation.
+A 2-client round-robin arbiter supporting request arbitration and downstream backpressure. Includes design/specification material, verification planning, UVM components, directed/random test classes, scoreboard/reference-model logic, assertion and coverage planning, scripts, agent outputs, screenshots and workflow documentation.
 
-The testbench artifacts are available for review, but simulator integration has not yet completed successfully with Vivado/xsim or Verilator. **No passing regression, measured coverage closure, successful assertion run, or completed formal proof is claimed.** This limitation is current project status and will be revisited in future simulator-integration work.
+Simulator integration has not yet completed successfully with Vivado/xsim or Verilator. **No passing regression, measured coverage closure, successful assertion run, or completed formal proof is claimed.**
 
 [Open the UVM project README](meet-design-verification-agent/Agentic%20Design%20Verification%20using%20SystemVerilog%20and%20UVM/README.md)
 
 ### 3. Waveform debugging
 
-A separate agent task analyzes a provided 8-bit ALU VCD file. It reads waveform data and generates a detailed signal/timing/behavior summary, while GTKWave screenshots provide visual context for human review. The input waveform is **not** an arbiter UVM simulation result.
+A separate agent task analyzes a provided 8-bit ALU VCD file and generates a signal/timing/behavior summary. GTKWave screenshots provide visual context for human review. The input waveform is **not** an arbiter UVM simulation result.
 
 [Waveform input](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging/Input/test_alu_8bit.vcd) · [Analysis report](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging/Output/vcd_analysis_summary.txt) · [Prompt](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging/Prompt/Prompt.txt)
+
+## ⚙️ Synthesis Agent: RTL-to-Logic Synthesis
+
+This experiment starts from an indirect real-world requirement for an **8-source programmable interrupt aggregation peripheral**. The agent derives the design interpretation and register-mapped architecture, generates synthesizable RTL, and documents the flow through open-source EDA checks and Yosys synthesis.
+
+The flow includes requirement and architecture analysis, SystemVerilog RTL generation using VLSI-agkit workflows, Verilator lint, Icarus Verilog compilation and functional simulation, Yosys generic logic synthesis and optimization, netlist and schematic generation, inferred-hardware analysis, and experiment reporting.
+
+**Recorded evidence:** the committed simulation log shows 8/8 test cases passing. The Verilator log records a clean lint run. Icarus reports that it ignores the unique/unique0 case quality (a tool limitation). Yosys results report 16 inferred flip-flops, 103 generic internal cells, and an ABC mapping summary of 87 cells.
+
+These are **generic synthesis results**, not standard-cell area, physical area, timing closure, or power estimates. Review actual logs and reports before drawing conclusions.
+
+- [Synthesis project guide](meet-synthesis-agent/README.md)
+- [Original hardware requirement](meet-synthesis-agent/problem_statement/original_requirement.md)
+- [Requirement analysis](meet-synthesis-agent/problem_statement/requirement_analysis.md)
+- [Generated RTL](meet-synthesis-agent/rtl/interrupt_controller.sv)
+- [Architecture documentation](meet-synthesis-agent/documentation/architecture.md)
+- [Yosys synthesis script](meet-synthesis-agent/synthesis/yosys/synthesis.ys)
+- [Yosys log](meet-synthesis-agent/synthesis/yosys/synthesis.log)
+- [Synthesis results](meet-synthesis-agent/synthesis/analysis/synthesis_results.md)
+- [Final experiment report](meet-synthesis-agent/reports/final_experiment_report.md)
 
 ## 🧰 Technologies
 
 - Claude Code — agent runtime, file/tool interaction and iterative engineering
-- VLSI-agkit — role-specific skills/workflows
+- VLSI-agkit — VLSI-focused skills/workflows
 - Verilog and SystemVerilog — RTL and testbench source
-- Icarus Verilog / VVP — open-source HDL compile and simulation in the ALU exercise
+- Verilator — RTL linting
+- Icarus Verilog / VVP — HDL compilation and simulation
+- Yosys — RTL synthesis and generic logic optimization
+- ABC — logic optimization/mapping integrated into Yosys
 - GTKWave — VCD waveform viewing
 - UVM 1.2 — structured verification environment in the arbiter exercise
-- Vivado 2024.2 / xsim and Verilator — explored for UVM simulation; integration remains an open issue
+- Vivado 2024.2 / xsim — explored for UVM simulation; integration remains an open issue
 
 ## 🧠 Engineering Principles
 
 - Specification-driven work and traceable requirements
-- Independent verification rather than assuming generated RTL is correct
-- Human review of AI-generated designs, tests, and reports
-- Evidence-based status: no invented PASS, coverage, proof, or bug claims
-- Reproducible prompts, sources, scripts, and logs
+- Read and follow relevant agent-kit skill instructions where documented
+- Independent validation rather than assuming generated RTL is correct
+- Human review of AI-generated designs, tests and reports
+- Evidence-based status: no invented PASS, coverage, proof or physical-design claims
+- Reproducible prompts, source files, commands and logs
 - Clear disclosure of tool limitations and incomplete flows
 
-## 🧠 How the Agents Work
-
-**RTL Designer Agent** focuses on producing a hardware implementation from requirements. It interprets the specification, plans the datapath/control and FSMs, generates RTL, then reviews the source and records tool-check evidence. The engineer remains responsible for reviewing protocol correctness and deciding whether the design is ready.
-
-**Design Verification Agent** focuses on checking behavior rather than implementing the DUT. Depending on the task, it creates a self-checking HDL testbench, builds a UVM verification environment, or analyzes an existing waveform. It uses specifications and expected behavior to create checks, invokes available tools when possible, and reports evidence and limitations.
-
-### Typical agent-assisted engineering loop
+## 🔄 Typical Agent-Assisted Engineering Loop
 
 ```mermaid
 flowchart TD
-    A[Engineer defines task and constraints] --> B[Agent reads specification and project files]
-    B --> C[Plan architecture or verification strategy]
-    C --> D[Generate / update source and documentation]
-    D --> E[Review and run available EDA checks]
-    E --> F{Tool feedback or issues?}
-    F -->|Yes| G[Analyze logs and refine]
+    A[Engineer defines task and constraints] --> B[Agent reads specification and kit instructions]
+    B --> C[Plan architecture or verification / synthesis strategy]
+    C --> D[Generate source, scripts and documentation]
+    D --> E[Run available EDA checks and inspect logs]
+    E --> F{Issues or tool feedback?}
+    F -->|Yes| G[Analyze and refine]
     G --> D
     F -->|No / checks complete| H[Summarize artifacts, evidence and limitations]
     H --> I[Human engineering review]
@@ -102,6 +120,6 @@ This portfolio uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit), cr
 
 ## 🔭 Future Work
 
-Further projects will explore simulator integration, more practical agent-to-EDA workflows, and additional VLSI agent roles. The current UVM simulation issue is explicitly left as an open engineering task rather than represented as solved.
+Further projects will explore RTL optimization comparisons, simulator integration, practical agent-to-EDA workflows and additional VLSI agent roles. Any future experiment will be documented separately with its own evidence and limitations.
 
 ⭐ Feedback and suggestions are welcome.
