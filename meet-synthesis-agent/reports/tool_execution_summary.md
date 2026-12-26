@@ -128,7 +128,7 @@ yosys -s synthesis.ys
 6. synth: Technology mapping to generic cells
 7. abc: Berkeley ABC mapping to stdcells.genlib
    - Input: 130 gates, 169 wires
-   - Output: 87 standard cells
+   - Output: 87 ABC-mapped generic cells (not library-specific standard cells)
    - Retiming: No opportunities found
 8. write_verilog: synthesized_netlist.v generated
 9. show: interrupt_controller.dot generated
