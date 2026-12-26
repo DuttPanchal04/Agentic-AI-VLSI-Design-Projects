@@ -62,7 +62,7 @@ strash → dretime → retime → map → write_blif
 
 **Results:**
 - Input: 130 gates, 169 wires, 37 inputs, 25 outputs
-- Output: 87 standard cells
+- Output: 87 ABC-mapped generic cells (not library-specific standard cells)
 - Retiming: No sequential optimization (no multi-cycle paths)
 - Mapping: Generic `stdcells.genlib` (17 gate types)
 
