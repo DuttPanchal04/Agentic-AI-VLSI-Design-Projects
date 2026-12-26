@@ -72,7 +72,7 @@ irq_out = |enabled_pending  (8-input OR tree)
 
 ## ABC Technology Mapping Results
 
-After ABC (using generic `stdcells.genlib`):
+After ABC (using generic mapping library context):
 
 | Gate Type | Count |
 |-----------|-------|
