@@ -1,0 +1,26 @@
+=== SIMULATION START ===
+=== RESET DONE at time 35 ===
+=== Test 1: Reset State ===
+PASS: All registers zero after reset
+=== Test 2: Enable Interrupts ===
+PASS: IER write/read verified
+=== Test 3: Interrupt Assertion Sets Pending ===
+PASS: Source 0 sets pending and asserts IRQ
+=== Test 4: Disabled Source Does Not Set Pending ===
+PASS: Disabled source does not set pending
+=== Test 5: Clear Pending via ICR ===
+PASS: Write-1-to-clear works (source deasserted before clear)
+=== Test 6: ISR Shows Enabled & Pending ===
+PASS: ISR correctly shows enabled & pending
+=== Test 7: Concurrent HW Interrupt and SW Clear ===
+  After source assert: IPR=00000002
+  [Time 295] After clear: dut.ipr_reg=00 (bit1=0)
+  [Time 301] After clear: reg_rdata=00000000 (bit1=0)
+  [Time 311] After re-assert: IPR=00000002
+PASS: Clear works when source deasserted; re-sampled when re-asserted
+=== Test 8: Multiple Sources ===
+  [Time 371] After even sources: IPR=000000aa
+  [Time 381] After odd sources added: IPR=000000ff
+PASS: Multiple sources accumulate correctly
+
+=== ALL TESTS PASSED ===

@@ -1,0 +1,27 @@
+# Yosys Synthesis Script for interrupt_controller
+# Generic technology-independent synthesis flow
+
+# Read RTL (Verilog-2001 compatible version for Yosys)
+read_verilog interrupt_controller_synth.v
+
+# Set top module
+hierarchy -check -top interrupt_controller
+
+# Elaborate and simplify
+proc; opt; memory; opt
+
+# Tech-independent synthesis (no specific library)
+# This maps to generic cells: $_DFF_N_, $_AND_, $_OR_, $_NOT_, $_MUX_, etc.
+synth -top interrupt_controller
+
+# Optimization
+opt_clean
+
+# Statistics
+stat -top interrupt_controller
+
+# Write synthesized netlist (generic cells)
+write_verilog synthesized_netlist.v
+
+# Show schematic (text)
+show -prefix interrupt_controller -format dot -long
