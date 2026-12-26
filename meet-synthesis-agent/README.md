@@ -78,7 +78,18 @@ flowchart LR
 
 ## 🧠 VLSI Agent Kit and Skill Usage
 
-The experiment was conducted with Claude Code and the [VLSI Agent Kit](https://github.com/KishoreDamam/VLSI-agkit). Project prompts and documentation refer to RTL coding/design skills such as clean-rtl and systemverilog-coding. Screenshots include skill-reading checkpoints; consult those and the execution records for workflow evidence.
+The experiment was conducted with Claude Code and the [VLSI Agent Kit](https://github.com/KishoreDamam/VLSI-agkit). The committed experiment report names these kit workflows/skills:
+
+| Kit workflow / skill (as recorded in experiment docs) | Role in the experiment |
+|---|---|
+| `/design` | Requirement interpretation, architecture and RTL generation |
+| `clean-rtl` | RTL cleanliness, latch avoidance and coding quality |
+| `systemverilog-coding` | SystemVerilog style and synthesizable coding practices |
+| `/synthesize` | Synthesis workflow orchestration |
+| `synthesis-guidelines` | Reset style, latch prevention, combinational-loop avoidance and synthesis-friendly RTL |
+| `timing-constraints` | Listed as a required synthesis workflow resource; no SDC-constrained timing analysis is claimed in this generic synthesis experiment |
+
+The [final experiment report](reports/final_experiment_report.md), [tool execution summary](reports/tool_execution_summary.md), and skill-reading screenshots in [screenshots/](screenshots/README.md) are the repository's available workflow evidence. This project documents skill/workflow names and reported use; it does not include copied SKILL.md files or a line-by-line audit of every skill instruction.
 
 This repository is an independent experiment using the kit—not the kit itself. Skill names and descriptions are not a substitute for original SKILL.md content; detailed compliance claims should be tied to recorded file-reading and execution evidence.
 
