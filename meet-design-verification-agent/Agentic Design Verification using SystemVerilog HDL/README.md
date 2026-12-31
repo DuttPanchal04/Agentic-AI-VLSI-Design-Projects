@@ -116,6 +116,11 @@ gtkwave waves/alu_4bit.vcd
 
 The repository includes source, scripts, a log and VCD. Confirm test totals and PASS/FAIL from the actual simulation log. Waveform screenshots illustrate viewing/debugging; they are not by themselves proof of complete functional coverage.
 
+
+## 📖 Related Newsletter
+
+[Read the LinkedIn newsletter: Meet Design Verification AI Agent](https://www.linkedin.com/pulse/meet-design-verification-ai-agent-engineer-dutt-panchal-afw6f)
+
 ## 🙏 Credits
 
 Workflow built using [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam](https://github.com/KishoreDamam).
