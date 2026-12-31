@@ -118,6 +118,11 @@ Start with the specification and verification plan, then follow the UVM componen
 
 The included Vivado Tcl and experimental Verilator scripts are retained as work-in-progress routes. Inspect the scripts and tool/library versions before running. A successful setup must be recorded with real compile/run output and test summaries; no guaranteed one-command pass is currently documented.
 
+
+## 📖 Related Newsletter
+
+[Read the LinkedIn newsletter: Meet Design Verification AI Agent](https://www.linkedin.com/pulse/meet-design-verification-ai-agent-engineer-dutt-panchal-afw6f)
+
 ## 🙏 Credits
 
 Created as an independent experiment using [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam](https://github.com/KishoreDamam) and [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
