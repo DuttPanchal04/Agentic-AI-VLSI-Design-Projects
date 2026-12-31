@@ -1,0 +1,3 @@
+# First Timing-Optimized RTL
+
+[alu_optimized.v](alu_optimized.v) is the first timing-analyst-driven revision of the baseline. It restructures operation computation/muxing while preserving the original interface, reset behavior, supported operations, and pipeline behavior. Its measured result at 4 ns is −1.06 ns slack versus −1.36 ns for the original, with area rising about 0.9%. This is an improvement, not timing closure. See [agent rationale](../../agent_output/optimization_rationale.md) and [comparison](../../comparison/results_table.md).
