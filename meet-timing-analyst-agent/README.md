@@ -4,7 +4,7 @@
 
 Can an AI agent generate functionally correct RTL, recognize when it fails a tight timing requirement, and improve the implementation using *actual* timing-analysis feedback? This repository documents one honest attempt: a 16-bit registered ALU designed, synthesized, statically timed, analyzed, re-optimized, and re-verified — entirely with open-source tools (Yosys, OpenSTA, Icarus Verilog, Verilator) and a genuine SKY130 HD Liberty timing library.
 
-**Headline result:** the timing-analyst-driven optimization reduced the worst-case setup slack violation from **−1.36 ns to −1.06 ns** at a 4 ns (250 MHz) clock, but did **not** achieve full timing closure. Functional correctness and lint stayed clean. All numbers are real tool output — nothing was fabricated.
+**Headline result:** the first report-driven optimization improved worst-case setup slack from **−1.36 ns to −1.06 ns** at 4 ns (250 MHz). A subsequent autonomous search evaluated eight more RTL candidates and reached a best slack of **−0.22 ns** (candidate 6, tied by candidate 8). **Timing closure was not achieved.** Functional simulation and lint passed for the recorded candidates. All results are real tool output; no numbers were fabricated.
 
 ## What this repo is
 
