@@ -123,3 +123,23 @@ This portfolio uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit), cr
 Further projects will explore RTL optimization comparisons, simulator integration, practical agent-to-EDA workflows and additional VLSI agent roles. Any future experiment will be documented separately with its own evidence and limitations.
 
 ⭐ Feedback and suggestions are welcome.
+
+
+## ⏱️ Timing Analyst Agent — Timing-Driven RTL Optimization
+
+Can an AI agent use a real static timing report to identify a critical path, redesign RTL, and iteratively improve timing under a fixed clock target? This experiment explores that question with a 16-bit registered ALU and an open-source flow: Verilator lint, Icarus Verilog simulation, Yosys technology mapping, genuine SKY130 HD Liberty timing data, and OpenSTA static timing analysis.
+
+The workflow begins with a relaxed 10 ns timing check, then challenges the design with a tight 4 ns (250 MHz) clock. The agent reads actual STA paths and slack, proposes RTL alternatives, and re-runs lint, functional simulation, synthesis, and STA for each candidate—without changing the specification, testbench, or timing constraint to hide failure.
+
+**Measured outcome:** original slack at 4 ns was −1.36 ns. The first optimized RTL reached −1.06 ns; in a later autonomous eight-candidate search, the best result reached **−0.22 ns**. All eight candidates passed recorded lint and functional simulation checks, but **none achieved timing closure**. Best mapped area rose from 3827.42 to 3894.99 µm² (+1.8%) versus the original. These are pre-layout cell-based STA results, not routed/signoff timing.
+
+- [Timing Analyst Agent project README](meet-timing-analyst-agent/README.md)
+- [Autonomous iteration results](meet-timing-analyst-agent/comparison/autonomous_optimization_results.md)
+- [Original vs first optimized comparison](meet-timing-analyst-agent/comparison/results_table.md)
+- [Final iteration-2 report](meet-timing-analyst-agent/docs/autonomous_optimization_final_report.md)
+- [Original RTL](meet-timing-analyst-agent/rtl/original/alu_original.v)
+- [Best iteration-2 candidate 6](meet-timing-analyst-agent/rtl/iteration_2/alu_candidate_6.v)
+- [Raw timing/synthesis reports](meet-timing-analyst-agent/reports)
+- [SKY130 Liberty setup and source notes](meet-timing-analyst-agent/docs/sky130_liberty_installation.md)
+
+The experiment's main lesson: an agent can use EDA feedback to make measurable progress, but better slack is not the same as timing closure—and an engineer still needs to assess constraints, coverage, architecture, and physical-design limitations.
