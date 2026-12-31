@@ -14,7 +14,6 @@ Built with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [VL
 | [🔎 DV Agent — Waveform Debugging](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging) | Supplied 8-bit ALU VCD | Waveform reading, signal activity/timing analysis and structured reporting | Analysis and screenshots included; not arbiter simulation evidence |
 | [⚙️ Synthesis Agent — RTL to Yosys](meet-synthesis-agent) | Programmable 8-source interrupt aggregation peripheral | Requirement-to-RTL workflow, linting, compilation, simulation, Yosys synthesis, generic-cell analysis and skill/workflow documentation | First synthesis experiment completed; see logs and report for exact results |
 | [⏱️ Timing Analyst Agent](meet-timing-analyst-agent) | 16-bit registered ALU; relaxed 10 ns then tight 4 ns clock target | Reads real OpenSTA timing reports, identifies critical paths, explores RTL optimization candidates, and re-runs lint, simulation, synthesis and STA under fixed constraints | Eight autonomous candidates evaluated; best slack −0.22 ns, but timing closure not achieved |
-| [⏱️ Timing Analyst Agent](meet-timing-analyst-agent) | 16-bit registered ALU; relaxed 10 ns then tight 4 ns clock target | Reads real OpenSTA timing reports, identifies critical paths, explores RTL optimization candidates, and re-runs lint, simulation, synthesis and STA under fixed constraints | Eight autonomous candidates evaluated; best slack −0.22 ns, but timing closure not achieved |
 
 ## 📖 Newsletter Learning Resources
 
