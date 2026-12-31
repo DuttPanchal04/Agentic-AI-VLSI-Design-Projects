@@ -1,0 +1,233 @@
+# Task: Autonomous Timing Analysis and RTL Optimization — Iteration 2
+
+Continue the existing Timing Analyst Agent experiment in the current project.
+
+The previous experiment completed genuine RTL synthesis, SKY130 Liberty-based static timing analysis, functional simulation, and linting using Yosys, OpenSTA 2.0.17, Icarus Verilog, Verilator, and the SKY130 HD standard-cell library.
+
+The previous optimized RTL still violates the 4 ns clock constraint.
+
+Your task is to make the Timing Analyst Agent autonomously analyze its own previous results, identify the remaining timing problems, develop its own optimization strategies, modify the RTL, and repeatedly evaluate the results until timing closure is achieved or a justified stopping condition is reached.
+
+**Do not provide the agent with optimization techniques, RTL modification suggestions, possible bottlenecks, or solutions. The agent must discover these independently from the actual reports and design.**
+
+## 1. Starting Point
+
+Previous experiment results:
+
+| Metric | Original | Optimized |
+|---|---:|---:|
+| Setup slack @ 4 ns | −1.36 ns | −1.06 ns |
+| Data arrival | 5.19 ns | 4.84 ns |
+| Critical-path levels | 13 | 12 |
+| Mapped area | 3827.42 | 3862.45 |
+| Functional simulation | PASS 15/15 | PASS 15/15 |
+| Verilator lint | Clean | Clean |
+
+These are historical reference values. Verify them against the actual reports before relying on them.
+
+## 2. Analyze Existing Results Independently
+
+Before making any RTL changes, inspect all relevant existing files:
+
+- Original RTL
+- Previously optimized RTL
+- SDC constraints
+- Yosys synthesis reports
+- OpenSTA timing reports
+- Critical-path details
+- Mapped netlists
+- Cell and area reports
+- Functional simulation results
+- Verilator lint results
+- Previous optimization documentation
+
+The Timing Analyst Agent must independently understand the current design, timing constraints, synthesis results, and actual critical paths.
+
+It must identify the root causes of the remaining timing violations from the available evidence.
+
+Do not assume the previous optimization was correct or sufficient.
+
+Do not rely solely on summary tables. Inspect the actual reports and relevant RTL.
+
+## 3. Independent Problem Diagnosis
+
+The agent must determine for itself:
+
+- Why the current design fails the 4 ns timing constraint
+- Which timing paths are limiting performance
+- What parts of the RTL contribute to the measured delays
+- What structural or implementation issues are responsible
+- Whether previous optimization efforts addressed the actual timing bottleneck
+- What further improvements may be possible
+- What risks or tradeoffs its proposed changes may introduce
+
+The agent must document its own diagnosis and support it with evidence from actual tool-generated reports.
+
+**Do not give the agent a predefined diagnosis or suggest how to solve the timing problem.**
+
+## 4. Autonomous Solution Development
+
+After diagnosing the timing issues, the agent must independently formulate its own optimization strategies.
+
+It must decide:
+
+- What RTL modifications are necessary
+- Why those modifications should improve timing
+- What tradeoffs may result
+- How to implement the modifications
+- How to verify whether the modifications actually help
+
+The agent must implement its own proposed solutions rather than merely describe them.
+
+Do not provide predefined RTL transformations, optimization recipes, or hints about which design structures to change.
+
+## 5. Autonomous Optimization Loop
+
+Implement a closed-loop optimization process:
+
+1. Read existing RTL and timing reports.
+2. Independently diagnose timing issues.
+3. Develop an optimization strategy.
+4. Modify RTL.
+5. Run Verilator lint.
+6. Run Icarus functional simulation.
+7. Run Yosys synthesis and SKY130 technology mapping.
+8. Run OpenSTA timing analysis using the unchanged 4 ns SDC.
+9. Read and analyze the new reports.
+10. Compare results against previous candidates.
+11. Determine whether the optimization helped.
+12. If unsuccessful, independently diagnose the outcome and develop a different strategy.
+13. Repeat until timing closure is achieved or a justified stopping condition is reached.
+
+The agent must make its decisions based on actual tool-generated results.
+
+Do not stop after a single RTL modification.
+
+## 6. Preserve Design Requirements
+
+Maintain the original design specification and behavior.
+
+Preserve:
+
+- RTL interface
+- Signal names and widths
+- Opcode definitions
+- Functional behavior
+- Reset behavior
+- Pipeline latency
+- Clocking behavior
+- Valid signal behavior
+
+Do not alter the timing constraint to make results appear better.
+
+Do not introduce unjustified timing exceptions.
+
+Do not remove functionality or modify the testbench to hide failures.
+
+## 7. Verification and Candidate Management
+
+For every candidate:
+
+- Run functional simulation.
+- Run RTL lint.
+- Run synthesis.
+- Run technology mapping.
+- Run OpenSTA.
+- Save actual reports.
+- Record area, critical-path delay, and setup slack.
+- Compare against previous candidates.
+
+Maintain the original RTL and all previous candidates.
+
+Only accept a candidate as valid if it passes the required functional and synthesis checks.
+
+Maintain the best-performing valid candidate independently of the current experimental candidate.
+
+## 8. Autonomous Iteration Limits
+
+Allow up to 8 optimization iterations.
+
+The agent must not stop after its first unsuccessful attempt.
+
+It must analyze why each attempt succeeded or failed and independently decide what to do next.
+
+Stop when:
+
+- Timing closure is achieved with all required checks passing.
+- No meaningful further improvement is found after multiple distinct attempts.
+- A genuine technical limitation prevents further progress.
+- The maximum iteration count is reached.
+
+If timing closure is not achieved, report the best measured result and remaining violation honestly.
+
+## 9. Documentation and Evidence
+
+Create:
+
+`reports/iteration_2/`
+
+Store the actual outputs of each iteration, including:
+
+- RTL candidate
+- Lint log
+- Functional simulation log
+- Synthesis log
+- Mapped netlist
+- OpenSTA report
+- Critical-path analysis
+- Area report
+- Agent diagnosis
+- Agent optimization rationale
+- Candidate comparison
+
+Create:
+
+`comparison/autonomous_optimization_results.md`
+
+Include:
+
+| Iteration | Agent's Diagnosis | Agent's Proposed Change | Data Arrival | Setup Slack @ 4 ns | Area | Functional Result | Outcome |
+|---|---|---|---|---|---|---|---|
+
+Create:
+
+`docs/autonomous_timing_optimization_analysis.md`
+
+Document:
+
+- Initial timing problem
+- Agent's independent analysis
+- Actual bottlenecks discovered
+- Agent-generated optimization strategies
+- RTL changes made
+- Actual tool results
+- Successful and unsuccessful iterations
+- Reasoning behind each decision
+- Final best candidate
+- Whether timing closure was achieved
+- Remaining limitations
+
+## 10. Final Report
+
+Report:
+
+- Number of optimization iterations
+- Number of candidates evaluated
+- Best achieved setup slack
+- Best achieved data arrival time
+- Original versus final area
+- Functional validation status
+- Lint status
+- Critical-path changes
+- Whether timing closure was achieved
+- What problems the agent independently discovered
+- What solutions the agent independently developed
+- Evidence files supporting all reported results
+
+Clearly distinguish measured results, derived values, and qualitative analysis.
+
+Do not fabricate or estimate tool results.
+
+Do not claim timing closure without actual evidence.
+
+**Begin by independently inspecting the previous results. Diagnose the timing issues yourself, develop your own solutions, modify the RTL, execute the complete EDA flow, analyze the new results, and repeat autonomously. Do not ask me to identify problems or suggest optimization techniques.**
