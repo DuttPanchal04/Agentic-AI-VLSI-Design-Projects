@@ -12,8 +12,20 @@ Built with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [VL
 | [🧪 DV Agent — SystemVerilog HDL](meet-design-verification-agent/Agentic%20Design%20Verification%20using%20SystemVerilog%20HDL) | 4-bit combinational ALU | Testbench creation, simulator invocation, self-checking tests, logs and VCD using Icarus Verilog | Open-source simulation artifacts documented |
 | [🧪 DV Agent — SystemVerilog + UVM](meet-design-verification-agent/Agentic%20Design%20Verification%20using%20SystemVerilog%20and%20UVM) | 2-client round-robin arbiter with backpressure | Verification plan, UVM architecture/source, scoreboard, assertions and coverage planning | UVM source/artifacts completed; simulator integration remains unresolved |
 | [🔎 DV Agent — Waveform Debugging](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging) | Supplied 8-bit ALU VCD | Waveform reading, signal activity/timing analysis and structured reporting | Analysis and screenshots included; not arbiter simulation evidence |
-| [⚙️ Synthesis Agent — RTL to Yosys](meet-synthesis-agent) | Programmable 8-source interrupt aggregation peripheral | Requirement-to-RTL workflow, linting, compilation, simulation, Yosys synthesis, generic-cell analysis and skill/workflow documentation | First synthesis experiment completed; see logs and report for exact results |\n| [⏱️ Timing Analyst Agent](meet-timing-analyst-agent) | 16-bit registered ALU; relaxed 10 ns then tight 4 ns clock target | Reads real OpenSTA timing reports, identifies critical paths, explores RTL optimization candidates, and re-runs lint, simulation, synthesis and STA under fixed constraints | Eight autonomous candidates evaluated; best slack −0.22 ns, but timing closure not achieved |
+| [⚙️ Synthesis Agent — RTL to Yosys](meet-synthesis-agent) | Programmable 8-source interrupt aggregation peripheral | Requirement-to-RTL workflow, linting, compilation, simulation, Yosys synthesis, generic-cell analysis and skill/workflow documentation | First synthesis experiment completed; see logs and report for exact results |
 | [⏱️ Timing Analyst Agent](meet-timing-analyst-agent) | 16-bit registered ALU; relaxed 10 ns then tight 4 ns clock target | Reads real OpenSTA timing reports, identifies critical paths, explores RTL optimization candidates, and re-runs lint, simulation, synthesis and STA under fixed constraints | Eight autonomous candidates evaluated; best slack −0.22 ns, but timing closure not achieved |
+| [⏱️ Timing Analyst Agent](meet-timing-analyst-agent) | 16-bit registered ALU; relaxed 10 ns then tight 4 ns clock target | Reads real OpenSTA timing reports, identifies critical paths, explores RTL optimization candidates, and re-runs lint, simulation, synthesis and STA under fixed constraints | Eight autonomous candidates evaluated; best slack −0.22 ns, but timing closure not achieved |
+
+## 📖 Newsletter Learning Resources
+
+The project experiments are paired with practical articles from **The Silicon Diaries**. The newsletters explain the agent role and workflow; the linked project folders provide source files, tool logs and experiment evidence.
+
+| Agent / Topic | LinkedIn Newsletter |
+|---|---|
+| RTL Design Engineer AI Agent | [Meet RTL Design Engineer AI Agent](https://www.linkedin.com/pulse/meet-rtl-design-engineer-ai-agent-dutt-panchal-oeoff) |
+| Design Verification AI Agent | [Meet Design Verification AI Agent](https://www.linkedin.com/pulse/meet-design-verification-ai-agent-engineer-dutt-panchal-afw6f) |
+| Synthesis AI Agent | [Meet Synthesis AI Agent](https://www.linkedin.com/pulse/meet-synthesis-ai-agent-engineer-dutt-panchal-jkuuf) |
+| Timing Analyst AI Agent | Newsletter article forthcoming |
 
 ## 📚 How to Explore
 
