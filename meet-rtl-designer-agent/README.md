@@ -138,6 +138,11 @@ This README documents the agent workflow and artifacts. For simulation or synthe
 
 The RTL project artifacts and documentation are complete for this portfolio exercise. The RTL is preserved as requested; this README is explanatory and does not modify the design source. Any claims about tool execution should be supported by the saved logs/report and independently reproducible.
 
+
+## 📖 Related Newsletter
+
+[Read the LinkedIn newsletter: Meet RTL Design Engineer AI Agent](https://www.linkedin.com/pulse/meet-rtl-design-engineer-ai-agent-dutt-panchal-oeoff)
+
 ## 🙏 Credits
 
 The workflow uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam](https://github.com/KishoreDamam), alongside [Claude Code](https://docs.anthropic.com/en/docs/claude-code). This is an independent project using those resources.
