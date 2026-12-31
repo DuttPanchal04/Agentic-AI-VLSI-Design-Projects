@@ -104,6 +104,11 @@ Review the [tool execution summary](reports/tool_execution_summary.md) for recor
 - Generic synthesis statistics do not represent physical implementation metrics.
 - Tool outputs and generated RTL require human engineering review.
 
+
+## 📖 Related Newsletter
+
+[Read the LinkedIn newsletter: Meet Synthesis AI Agent](https://www.linkedin.com/pulse/meet-synthesis-ai-agent-engineer-dutt-panchal-jkuuf)
+
 ## 🙏 Credits
 
 This experiment uses [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit), created by [Kishore Damam](https://github.com/KishoreDamam). Credit and thanks to Kishore Damam for sharing the VLSI-focused agent skills/workflows. All experiment-specific RTL, prompts, reports and artifacts are documented in this repository.
