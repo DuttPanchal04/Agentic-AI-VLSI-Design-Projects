@@ -12,7 +12,7 @@ Built with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [VL
 | [🧪 DV Agent — SystemVerilog HDL](meet-design-verification-agent/Agentic%20Design%20Verification%20using%20SystemVerilog%20HDL) | 4-bit combinational ALU | Testbench creation, simulator invocation, self-checking tests, logs and VCD using Icarus Verilog | Open-source simulation artifacts documented |
 | [🧪 DV Agent — SystemVerilog + UVM](meet-design-verification-agent/Agentic%20Design%20Verification%20using%20SystemVerilog%20and%20UVM) | 2-client round-robin arbiter with backpressure | Verification plan, UVM architecture/source, scoreboard, assertions and coverage planning | UVM source/artifacts completed; simulator integration remains unresolved |
 | [🔎 DV Agent — Waveform Debugging](meet-design-verification-agent/Agentic%20AI%20Waveform%20Debugging) | Supplied 8-bit ALU VCD | Waveform reading, signal activity/timing analysis and structured reporting | Analysis and screenshots included; not arbiter simulation evidence |
-| [⚙️ Synthesis Agent — RTL to Yosys](meet-synthesis-agent) | Programmable 8-source interrupt aggregation peripheral | Requirement-to-RTL workflow, linting, compilation, simulation, Yosys synthesis, generic-cell analysis and skill/workflow documentation | First synthesis experiment completed; see logs and report for exact results |
+| [⚙️ Synthesis Agent — RTL to Yosys](meet-synthesis-agent) | Programmable 8-source interrupt aggregation peripheral | Requirement-to-RTL workflow, linting, compilation, simulation, Yosys synthesis, generic-cell analysis and skill/workflow documentation | First synthesis experiment completed; see logs and report for exact results |\n| [⏱️ Timing Analyst Agent](meet-timing-analyst-agent) | 16-bit registered ALU; relaxed 10 ns then tight 4 ns clock target | Reads real OpenSTA timing reports, identifies critical paths, explores RTL optimization candidates, and re-runs lint, simulation, synthesis and STA under fixed constraints | Eight autonomous candidates evaluated; best slack −0.22 ns, but timing closure not achieved |
 
 ## 📚 How to Explore
 
@@ -75,6 +75,25 @@ These are **generic synthesis results**, not standard-cell area, physical area, 
 - [Yosys log](meet-synthesis-agent/synthesis/yosys/synthesis.log)
 - [Synthesis results](meet-synthesis-agent/synthesis/analysis/synthesis_results.md)
 - [Final experiment report](meet-synthesis-agent/reports/final_experiment_report.md)
+
+## ⏱️ Timing Analyst Agent: Timing-Driven RTL Optimization
+
+Can an AI agent use real static timing analysis feedback to identify a critical path, restructure RTL, and iteratively improve timing under a fixed clock target? This experiment explores that question with a 16-bit registered ALU, Verilator lint, Icarus Verilog simulation, Yosys technology mapping, a genuine SKY130 HD Liberty timing library, and OpenSTA.
+
+The agent first evaluates a relaxed 10 ns clock, then analyzes the design under a tight 4 ns (250 MHz) target. It inspects actual timing paths and slack, proposes RTL alternatives, and repeats lint, functional simulation, synthesis, and STA for each candidate. The specification, testbench, and timing constraint remain fixed; timing violations cannot be hidden by relaxing constraints or adding unjustified exceptions.
+
+**Measured outcome:** at 4 ns, the original RTL had −1.36 ns slack. The first optimized version reached −1.06 ns. A later autonomous search evaluated eight more candidates and achieved a best slack of **−0.22 ns** (candidate 6, tied by candidate 8). All eight recorded candidates passed lint and functional simulation, but **none achieved timing closure**. Best mapped area increased from 3827.42 to 3894.99 µm² (+1.8%) relative to the original. These are pre-layout cell-based STA results, not routed or signoff timing.
+
+- [Timing Analyst Agent project guide](meet-timing-analyst-agent/README.md)
+- [Original vs first optimized comparison](meet-timing-analyst-agent/comparison/results_table.md)
+- [Autonomous candidate results](meet-timing-analyst-agent/comparison/autonomous_optimization_results.md)
+- [Final optimization report](meet-timing-analyst-agent/docs/autonomous_optimization_final_report.md)
+- [Original RTL](meet-timing-analyst-agent/rtl/original/alu_original.v)
+- [Best candidate 6 RTL](meet-timing-analyst-agent/rtl/iteration_2/alu_candidate_6.v)
+- [Timing and synthesis reports](meet-timing-analyst-agent/reports)
+- [SKY130 Liberty setup notes](meet-timing-analyst-agent/docs/sky130_liberty_installation.md)
+
+The key takeaway: timing reports can guide measurable AI-assisted optimization, but improved slack is not timing closure. Engineering review must still consider constraints, verification scope, and physical-design limitations.
 
 ## 🧰 Technologies
 
