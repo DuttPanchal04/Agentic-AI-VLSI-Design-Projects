@@ -1,0 +1,40 @@
+#=====================================================================
+# scripts/synthesis.ys — Yosys synthesis flow for alu_original
+#
+# Flow: read -> hierarchy -> proc -> fsm -> opt -> memory -> techmap
+#       -> opt -> dfflibmap -> abc (SKY130 HD tech mapping) -> stat
+#
+# Liberty timing library: scripts/sky130_fd_sc_hd__tt_025C_1v80.lib
+#   Genuine SKY130 HD standard-cell timing library, TT corner, 0.25C, 1.80V.
+#
+# Usage: yosys -s scripts/synthesis.ys
+#=====================================================================
+
+read_verilog -noautowire rtl/original/alu_original.v
+
+hierarchy -top alu_original
+proc
+fsm
+opt
+memory
+techmap
+opt -fast
+
+# Map flip-flops to SKY130 HD sequential cells
+dfflibmap -liberty scripts/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Technology mapping to SKY130 HD standard cells via ABC
+abc -liberty scripts/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+clean
+
+# Structural metrics: cell counts + area estimate (library-dependent)
+stat -liberty scripts/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Gate-level netlist for the STA stage (SKY130 HD mapped)
+write_verilog -noexpr reports/synthesis/alu_original_netlist_mapped.v
+
+# Full design dump (hierarchy + cells) for reference
+write_verilog reports/synthesis/alu_original_full.v
+
+echo "=== SYNTHESIS COMPLETE: alu_original (SKY130 HD mapped) ==="

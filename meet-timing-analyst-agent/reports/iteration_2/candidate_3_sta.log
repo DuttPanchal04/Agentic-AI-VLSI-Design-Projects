@@ -1,0 +1,55 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning: There are 37 input ports missing set_input_delay.
+Warning: There are 16 output ports missing set_output_delay.
+Warning: There are 51 unclocked register/latch pins.
+Warning: There are 67 unconstrained endpoints.
+Clock                   Period          Waveform
+----------------------------------------------------
+Startpoint: _938_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _920_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _938_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   1.31    1.31 ^ _938_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.19    1.50 v _552_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.38    1.88 v _603_/X (sky130_fd_sc_hd__a311o_1)
+   0.18    2.06 v _629_/X (sky130_fd_sc_hd__a21o_1)
+   0.33    2.39 v _676_/X (sky130_fd_sc_hd__a311o_1)
+   0.34    2.73 v _722_/X (sky130_fd_sc_hd__a311o_1)
+   0.34    3.07 v _769_/X (sky130_fd_sc_hd__a311o_1)
+   0.33    3.40 v _812_/X (sky130_fd_sc_hd__a311o_1)
+   0.19    3.58 ^ _833_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.11    3.69 v _855_/Y (sky130_fd_sc_hd__a21boi_0)
+   0.34    4.03 v _858_/X (sky130_fd_sc_hd__or3_1)
+   0.08    4.11 ^ _860_/Y (sky130_fd_sc_hd__nand3_1)
+   0.06    4.17 v _869_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.00    4.17 v _920_/D (sky130_fd_sc_hd__dfxtp_1)
+           4.17   data arrival time
+
+   4.00    4.00   clock clk (rise edge)
+   0.00    4.00   clock network delay (ideal)
+  -0.10    3.90   clock uncertainty
+   0.00    3.90   clock reconvergence pessimism
+           3.90 ^ _920_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.12    3.78   library setup time
+           3.78   data required time
+---------------------------------------------------------
+           3.78   data required time
+          -4.17   data arrival time
+---------------------------------------------------------
+          -0.40   slack (VIOLATED)
+
+
+=== OpenSTA STA complete. Period = 4.0 ns ===
+=== Reports written to /home/duttpanchal04/vlsi_ai_agent_work/linkedin_vlsi_agents/meet-timing-analyst-agent/reports/iteration_2 ===
+OpenSTA> Saving command history

@@ -1,0 +1,98 @@
+`default_nettype none
+
+//-----------------------------------------------------------------------------
+// Module: alu_candidate_6
+// Description: 16-bit registered ALU, iteration 6 optimization.
+//
+// Diagnosis from candidates 1-5:
+//   - Reg Q delay ~1.0-1.3 ns across all candidates (was 0.32 ns in original)
+//     The original used full 16-bit b_q for shifts; my candidates use b_q[3:0].
+//     This difference in shift-amount width may affect how Yosys structures
+//     logic and maps registers.
+//   - Candidate 3 (best so far): slack -0.40 ns, arrival 4.17 ns, logic 2.86 ns
+//
+// Strategy:
+//   1. Same structure as candidate 3 (nested case, pre-compute shifts only)
+//   2. Use full 16-bit b_q for shift amount (like original) instead of b_q[3:0]
+//   3. Same interface, reset, latency, opcode encoding as original
+//
+// Target: arrival <= 3.78 ns for timing closure at 4 ns
+//-----------------------------------------------------------------------------
+module alu_candidate_6 #(
+    parameter WIDTH = 16
+) (
+    input  wire              clk,
+    input  wire              rst,      // synchronous, active-high
+    input  wire [WIDTH-1:0]  a,
+    input  wire [WIDTH-1:0]  b,
+    input  wire [2:0]        op,
+    output reg  [WIDTH-1:0]  result
+);
+
+    //-------------------------------------------------------------------------
+    // Operation encoding
+    //-------------------------------------------------------------------------
+    parameter [2:0] OP_ADD  = 3'b000;
+    parameter [2:0] OP_SUB  = 3'b001;
+    parameter [2:0] OP_AND  = 3'b010;
+    parameter [2:0] OP_OR   = 3'b011;
+    parameter [2:0] OP_XOR  = 3'b100;
+    parameter [2:0] OP_SHL  = 3'b101;
+    parameter [2:0] OP_SHR  = 3'b110;
+    parameter [2:0] OP_PASS = 3'b111;
+
+    //-------------------------------------------------------------------------
+    // Stage 1: register the inputs (capture A, B, opcode)
+    //-------------------------------------------------------------------------
+    reg [WIDTH-1:0] a_q, b_q;
+    reg [2:0]       op_q;
+
+    always @(posedge clk) begin
+        if (rst) begin
+            a_q  <= 0;
+            b_q  <= 0;
+            op_q <= 0;
+        end else begin
+            a_q  <= a;
+            b_q  <= b;
+            op_q <= op;
+        end
+    end
+
+    //-------------------------------------------------------------------------
+    // Stage 2: pre-compute ONLY shift operations (uses full 16-bit b_q)
+    //-------------------------------------------------------------------------
+    wire [WIDTH-1:0] shl_result = a_q << b_q;
+    wire [WIDTH-1:0] shr_result = a_q >> b_q;
+
+    //-------------------------------------------------------------------------
+    // Stage 2: nested case - outer selects group by op_q[2:1],
+    // inner selects within group by op_q[0]
+    //-------------------------------------------------------------------------
+    reg [WIDTH-1:0] compute_next;
+
+    always @* begin
+        compute_next = 0;
+        case (op_q[2:1])
+            2'b00: compute_next = op_q[0] ? (a_q - b_q) : (a_q + b_q);   // ADD/SUB
+            2'b01: compute_next = op_q[0] ? (a_q | b_q) : (a_q & b_q);   // AND/OR
+            2'b10: compute_next = op_q[0] ? shl_result : (a_q ^ b_q);    // XOR/SHL
+            2'b11: compute_next = op_q[0] ? a_q : shr_result;             // SHR/PASS
+            default: compute_next = 0;
+        endcase
+    end
+
+    //-------------------------------------------------------------------------
+    // Stage 2 output register
+    //-------------------------------------------------------------------------
+    always @(posedge clk) begin
+        if (rst) begin
+            result <= 0;
+        end else begin
+            result <= compute_next;
+        end
+    end
+
+endmodule
+
+`default_nettype wire
