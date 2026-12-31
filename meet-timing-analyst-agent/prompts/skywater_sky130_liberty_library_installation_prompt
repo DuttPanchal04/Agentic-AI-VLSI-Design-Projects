@@ -1,0 +1,212 @@
+# Task: Install SkyWater SKY130 Liberty Library and Integrate It into the Timing Analyst Agent Experiment
+
+You are working inside my existing VLSI Agent Kit experiment project:
+
+`meet-timing-analyst-agent/`
+
+My system currently has no Liberty `.lib` file. I need you to obtain and install a genuine open-source standard-cell timing library, configure the required tools, and integrate it into my existing RTL synthesis and Timing Analyst Agent workflow.
+
+## 1. Project and environment rules
+
+- Work inside my existing project directory.
+- Do not overwrite or delete existing RTL, agent outputs, reports, documentation, or scripts without checking first.
+- Do not modify the original VLSI-agkit repository or its original skill files.
+- My environment is Ubuntu under WSL on Windows.
+- Yosys, Verilator, and Icarus Verilog are already installed.
+- Check whether OpenSTA is installed and usable. If not, investigate installing it.
+- Check existing disk space, network availability, package manager, and installation paths before downloading anything large.
+- Prefer free and open-source tools and resources.
+- Keep the installation reusable for future VLSI experiments, not limited to this project.
+
+## 2. Obtain a genuine SKY130 PDK and Liberty library
+
+Use the official SkyWater open-source PDK project:
+
+https://github.com/google/skywater-pdk
+
+Investigate suitable installation approaches, including the official PDK repository and open_pdks if appropriate.
+
+The SKY130 PDK may require a large download and additional setup to assemble timing library files. Check the current official installation instructions before proceeding.
+
+Your tasks:
+
+1. Identify the appropriate SKY130 standard-cell library variant for a simple digital ASIC experiment.
+2. Obtain genuine library source data.
+3. Install or configure the PDK in a suitable WSL/Linux location.
+4. Locate an actual generated or supplied Liberty `.lib` timing file.
+5. Select an appropriate timing corner and voltage/temperature variant.
+6. Document the selected library, variant, corner, source repository, version or commit, and installation path.
+7. Ensure the selected library supports the cells and timing arcs needed by our synthesized design.
+8. Verify that the library is readable by the intended EDA tools.
+
+Do not blindly download the entire PDK if a verified minimal installation can provide the necessary standard-cell timing data.
+
+## 3. Strict Liberty file integrity rules
+
+Absolutely do not:
+
+- Write a Liberty `.lib` from scratch.
+- Fabricate cell timing values.
+- Invent setup/hold times, capacitances, transition tables, or cell area.
+- Create a fake library to make OpenSTA report timing.
+- Modify real Liberty timing values to force a desired timing result.
+- Claim a real standard-cell STA result if the tool used generic gates or estimated delays.
+
+The `.lib` must originate from a genuine open-source PDK or standard-cell library.
+
+If the installation fails or a compatible timing model cannot be found, report the exact issue and stop the cell-based STA stage. Do not fake a successful result.
+
+## 4. Configure Yosys for SKY130 technology mapping
+
+Inspect the installed Yosys version and determine the appropriate synthesis flow.
+
+Configure a repeatable synthesis script that:
+
+- Reads the existing original RTL.
+- Performs appropriate synthesis and optimization.
+- Maps the logic to the chosen SKY130 standard cells using the genuine Liberty library.
+- Produces a mapped Verilog netlist.
+- Produces synthesis statistics, including cell types and cell counts.
+- Reports the exact Liberty file and synthesis commands used.
+
+Check that the mapped netlist contains actual SKY130 cell instances and not only generic gates.
+
+Ensure that the mapped netlist can be read by the next timing-analysis stage.
+
+If any required sequential cells, reset structures, or other cells are unsupported, document and resolve the issue without altering the RTL's intended behavior.
+
+## 5. Configure OpenSTA for genuine cell-based STA
+
+Check OpenSTA installation and compatibility.
+
+Create or update the timing-analysis Tcl script and SDC constraints as needed.
+
+The STA setup should:
+
+- Load the genuine SKY130 Liberty library.
+- Read the synthesized mapped netlist.
+- Read the timing constraints.
+- Define the clock correctly.
+- Apply appropriate input and output timing constraints where necessary.
+- Analyze setup timing.
+- Report the critical path.
+- Report startpoint and endpoint.
+- Report arrival time, required time, slack, and path delay.
+- Report unconstrained paths or missing constraints.
+- Clearly identify any unsupported cells or missing timing models.
+
+Use a consistent library corner and constraint setup for all comparisons.
+
+Do not claim complete timing coverage if some paths remain unconstrained.
+
+## 6. Integrate the library into the existing Timing Analyst Agent experiment
+
+Use the project's existing RTL and timing-analysis workflow.
+
+The intended flow is:
+
+Original RTL
+→ Verilator lint
+→ Icarus functional simulation
+→ Yosys synthesis
+→ SKY130 technology mapping
+→ Mapped standard-cell netlist
+→ OpenSTA with genuine SKY130 Liberty timing models
+→ Actual baseline timing report
+→ Timing Analyst Agent analyzes the report
+→ Timing-driven RTL optimization
+→ Re-validation
+→ Re-synthesis using the same library
+→ Re-run STA using the same constraints
+→ Compare original and optimized results
+
+The agent must base its optimization on the actual critical path and timing report.
+
+It must not make up a bottleneck or claim a timing improvement without new measured results.
+
+## 7. Preserve fair timing comparison
+
+Use identical:
+
+- SKY130 library and corner
+- Synthesis configuration
+- Clock constraints
+- STA configuration
+- Functional requirements
+- RTL interface and pipeline latency
+
+for the original and optimized designs.
+
+The optimized RTL must preserve the original cycle-by-cycle functionality.
+
+Do not hide timing violations by relaxing constraints, adding unjustified multicycle paths, removing required logic, or changing the required pipeline latency.
+
+If timing improves but area increases, report both outcomes.
+
+If timing gets worse or optimization fails, report that honestly.
+
+## 8. Project files and documentation
+
+Create or update the following project documentation and scripts as appropriate:
+
+- `docs/sky130_installation.md`
+- `docs/liberty_library_details.md`
+- `docs/technology_mapping_flow.md`
+- `docs/sta_setup.md`
+- `scripts/synthesis_sky130.ys`
+- `scripts/run_sta.tcl`
+- `constraints/timing.sdc`
+- `reports/library_verification.txt`
+- `reports/synthesis_original.txt`
+- `reports/sta_original.txt`
+
+Preserve the existing folder naming conventions and avoid unnecessary duplication.
+
+Do not commit a huge PDK installation or vendor library tree into the project's GitHub repository.
+
+Instead, document how another user can obtain the same library and configure its local installation path.
+
+Do not copy or redistribute library files unless their license explicitly permits it. Document the license and source.
+
+## 9. Validate the complete flow
+
+Run actual commands and verify each stage.
+
+At minimum:
+
+1. Verify the Liberty file exists and is readable.
+2. Verify Yosys can use it for technology mapping.
+3. Verify the mapped netlist contains SKY130 cells.
+4. Verify OpenSTA can load the library and netlist.
+5. Verify the clock and timing constraints are applied.
+6. Verify the timing report contains real cell-based timing paths.
+7. Verify the baseline and optimized reports use the same setup.
+8. Verify original and optimized RTL functionality with the existing testbench or suitable regression.
+9. Verify that no fake data or fabricated timing results appear in the reports.
+
+If the original clock period does not produce a timing violation, progressively tighten the constraint until a genuine violation is observed, or explain why the tested range does not produce one.
+
+Do not force the report to show a violation.
+
+## 10. Final report to me
+
+At the end, provide:
+
+- What you installed
+- Official source and version/commit
+- Installation location
+- Exact Liberty filename and timing corner
+- Disk usage or download size if available
+- Yosys and OpenSTA versions
+- Commands actually executed
+- Whether technology mapping succeeded
+- Whether genuine cell-based STA succeeded
+- Whether any real timing violation was observed
+- Which project files were created or updated
+- Any unresolved dependency, warning, or limitation
+
+Clearly separate completed work from anything that still needs manual installation or verification.
+
+Do not claim success unless you have actually executed and verified the corresponding steps.
+
+Begin by inspecting my environment and project structure. Then proceed with installation and integration.
