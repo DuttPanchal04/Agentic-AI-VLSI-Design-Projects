@@ -108,6 +108,8 @@ The key takeaway: timing reports can guide measurable AI-assisted optimization, 
 - GTKWave — VCD waveform viewing
 - UVM 1.2 — structured verification environment in the arbiter exercise
 - Vivado 2024.2 / xsim — explored for UVM simulation; integration remains an open issue
+- OpenSTA - for static timing analysis task
+- SkyWater SKY130 Liberty Library (.lib) for Standard Timing Analysis and Constraints
 
 ## 🧠 Engineering Principles
 
