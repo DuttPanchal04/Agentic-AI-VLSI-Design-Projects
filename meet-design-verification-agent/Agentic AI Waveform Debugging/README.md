@@ -71,6 +71,11 @@ The GTKWave screenshot below is from the supplied 8-bit ALU VCD. It gives a quic
 
 This project analyzes an existing 8-bit ALU VCD. It does not generate the waveform from the arbiter UVM environment and must not be presented as evidence that the UVM simulation passed or that a design bug was confirmed. The report is an agent-produced interpretation of the supplied trace; engineering conclusions should be checked against the RTL, testbench and original simulation context.
 
+
+## 📖 Related Newsletter
+
+[Read the LinkedIn newsletter: Meet Design Verification AI Agent](https://www.linkedin.com/pulse/meet-design-verification-ai-agent-engineer-dutt-panchal-afw6f)
+
 ## 🙏 Credits
 
 Workflow uses [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [VLSI-agkit](https://github.com/KishoreDamam/VLSI-agkit) by [Kishore Damam].
